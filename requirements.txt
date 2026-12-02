@@ -1,0 +1,9 @@
+Django>=5.2,<5.3
+python-dotenv>=1.0
+# Only needed when DB_ENGINE=postgres:
+# psycopg[binary]>=3.1
+
+# Testing
+pytest>=8
+pytest-django>=4.8
+pytest-env>=1.1

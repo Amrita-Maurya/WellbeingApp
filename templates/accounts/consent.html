@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Before you start · Wellbeing{% endblock %}
+{% block content %}
+<h1>Before you start</h1>
+
+<h2>What this is</h2>
+<p>Wellbeing is a self-help tool. It helps you notice how you're doing and try simple exercises. It is not therapy, it isn't medical advice, and it can't diagnose anything.</p>
+<p>It is also not an emergency service. If you are in danger or thinking about harming yourself, use the "Need help now?" link at the top of any page.</p>
+
+<h2>What we collect</h2>
+<p>Your daily check-ins (mood, energy, stress, sleep and an optional note), your answers and scores from questionnaires, and which exercises you use and how helpful they were. We don't ask for your real name.</p>
+<p>If something you type suggests you may be in crisis, we show you support options and record only that it happened and when. We never keep what you wrote.</p>
+
+<h2>Research use (optional)</h2>
+<p>You can use everything on this site whether or not you tick this box.</p>
+
+<form method="post">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {% include "partials/form_fields.html" %}
+
+  <h2>Deleting your data</h2>
+  <p>You can delete your account and everything linked to it at any time using "Delete my account" at the bottom of any page. Deleting can't be undone.</p>
+
+  <div class="btn-row">
+    <button type="submit" class="btn">I understand, continue</button>
+  </div>
+</form>
+{% endblock %}

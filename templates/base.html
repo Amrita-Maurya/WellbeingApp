@@ -1,0 +1,57 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Wellbeing{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="https://unpkg.com/htmx.org@2.0.4/dist/htmx.min.js"
+          integrity="sha384-HGfztofotfshcF7+8n44JQL2oJmowVChPTg48S+jvZoztPfvwD79OC/LTtG6dMp+"
+          crossorigin="anonymous" defer></script>
+  {# Pages that draw charts add the Chart.js <script> tag in this block. #}
+  {% block extra_head %}{% endblock %}
+</head>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="{% url 'home' %}">Wellbeing</a>
+      {# Always visible, on every page. Do not remove or hide. #}
+      <a class="help-link" href="{% url 'safety:crisis' %}">Need help now?</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          {% if user.is_authenticated %}
+            <li><a href="{% url 'home' %}">Today</a></li>
+            {# Add new feature links here, one <li> each. #}
+            <li>
+              <form method="post" action="{% url 'accounts:logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="linklike">Log out</button>
+              </form>
+            </li>
+          {% else %}
+            <li><a href="{% url 'accounts:login' %}">Log in</a></li>
+            <li><a href="{% url 'accounts:register' %}">Create account</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  {% if messages %}
+    <ul class="messages" role="status">
+      {% for message in messages %}<li class="msg {{ message.tags }}">{{ message }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <p>This is a self-help tool, not a substitute for professional care.</p>
+    {% if user.is_authenticated %}<p><a href="{% url 'accounts:delete' %}">Delete my account</a></p>{% endif %}
+  </footer>
+</body>
+</html>

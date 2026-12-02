@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Log in · Wellbeing{% endblock %}
+{% block content %}
+<h1>Log in</h1>
+<form method="post">
+  {% csrf_token %}
+  {% include "partials/form_fields.html" %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <button type="submit" class="btn">Log in</button>
+</form>
+<p class="small" style="margin-top:1.5rem">New here? <a href="{% url 'accounts:register' %}">Create an account</a></p>
+{% endblock %}

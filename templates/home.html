@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+{% if user.is_authenticated %}
+  <h1>Today</h1>
+  <p class="lead">Welcome back, {{ user.username }}.</p>
+  <div class="panel">
+    <p>Your daily check-in and suggested exercises will appear here.</p>
+  </div>
+{% else %}
+  <h1>A quiet place to check in with yourself</h1>
+  <p class="lead">Note how you're feeling each day, try short exercises that many people find helpful, and look back over time at what you notice.</p>
+  <div class="btn-row">
+    <a class="btn" href="{% url 'accounts:register' %}">Create account</a>
+    <a class="btn secondary" href="{% url 'accounts:login' %}">Log in</a>
+  </div>
+  <p class="small">Wellbeing is a self-help tool for adults aged 18 and over. It isn't therapy or medical advice, it can't diagnose anything, and it isn't an emergency service. If you need support right now, use the "Need help now?" link at the top of any page.</p>
+{% endif %}
+{% endblock %}

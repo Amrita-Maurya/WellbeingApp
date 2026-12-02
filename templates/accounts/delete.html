@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Delete account · Wellbeing{% endblock %}
+{% block content %}
+<h1>Delete your account</h1>
+<p>This permanently deletes your account and everything linked to it: check-ins, questionnaire results, exercise history and your consent record. It can't be undone.</p>
+<form method="post">
+  {% csrf_token %}
+  <div class="btn-row">
+    <button type="submit" class="btn">Delete my account and data</button>
+    <a class="btn secondary" href="{% url 'home' %}">Keep my account</a>
+  </div>
+</form>
+{% endblock %}
