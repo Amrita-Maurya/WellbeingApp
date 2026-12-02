@@ -4,7 +4,11 @@
   <h1>Today</h1>
   <p class="lead">Welcome back, {{ user.username }}.</p>
   <div class="panel">
-    <p>Your daily check-in and suggested exercises will appear here.</p>
+    <p>Your daily check-in takes under a minute.</p>
+    <div class="btn-row">
+      <a class="btn" href="{% url 'tracking:check_in' %}">Check in</a>
+      <a class="btn secondary" href="{% url 'tracking:dashboard' %}">See your trends</a>
+    </div>
   </div>
 {% else %}
   <h1>A quiet place to check in with yourself</h1>

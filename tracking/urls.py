@@ -1,6 +1,10 @@
-"""URL routes for the tracking app (mounted at /tracking/). Add routes here."""
-from django.urls import path  # noqa: F401
+from django.urls import path
+
+from . import views
 
 app_name = "tracking"
 
-urlpatterns = []
+urlpatterns = [
+    path("check-in/", views.check_in, name="check_in"),
+    path("dashboard/", views.dashboard, name="dashboard"),
+]

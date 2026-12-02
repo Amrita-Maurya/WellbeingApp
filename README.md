@@ -4,12 +4,26 @@ Self-help wellbeing support website (BTP MVP). Not therapy, not diagnosis, not f
 
 ## Run
 
-    python -m venv .venv && source .venv/bin/activate
+macOS / Linux (bash):
+
+    python -m venv .venv
+    source .venv/bin/activate
     pip install -r requirements.txt
     cp .env.example .env          # sets DEBUG=1 and a dev SECRET_KEY
     python manage.py migrate
-    python manage.py createsuperuser   # optional, for /admin/
     python manage.py runserver
+
+Windows (PowerShell), one line at a time:
+
+    python -m venv .venv
+    .venv\Scripts\Activate.ps1
+    pip install -r requirements.txt
+    copy .env.example .env
+    python manage.py migrate
+    python manage.py runserver
+
+If activation is blocked: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, or call `.venv\Scripts\python.exe` directly.
+Optional: `python manage.py createsuperuser` for /admin/.
 
 ## Test
 

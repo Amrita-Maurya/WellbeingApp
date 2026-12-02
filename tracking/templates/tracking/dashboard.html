@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Your trends{% endblock %}
+{% block extra_head %}<script src="{% static 'tracking/chart.umd.js' %}"></script>{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Your trends</h1>
+  <p>{{ summary }}</p>
+  <p><strong>{{ streak }}</strong> day{{ streak|pluralize }} in a row.
+    <a href="{% url 'tracking:check_in' %}">{% if checked_in_today %}Edit today's check-in{% else %}Check in now{% endif %}</a></p>
+  <table class="compact">
+    <tr><th></th><th>This week</th><th>Last week</th></tr>
+    <tr><td>Mood</td><td>{{ this_week.mood|default:"–" }}</td><td>{{ last_week.mood|default:"–" }}</td></tr>
+    <tr><td>Energy</td><td>{{ this_week.energy|default:"–" }}</td><td>{{ last_week.energy|default:"–" }}</td></tr>
+    <tr><td>Stress</td><td>{{ this_week.stress|default:"–" }}</td><td>{{ last_week.stress|default:"–" }}</td></tr>
+    <tr><td>Sleep (h)</td><td>{{ this_week.sleep_hours|default:"–" }}</td><td>{{ last_week.sleep_hours|default:"–" }}</td></tr>
+  </table>
+</section>
+
+<section class="card">
+  <h2>Last 30 days</h2>
+  <canvas id="chart-mood" height="120" aria-label="Mood over 30 days" role="img"></canvas>
+  <canvas id="chart-energy" height="120" aria-label="Energy over 30 days" role="img"></canvas>
+  <canvas id="chart-stress" height="120" aria-label="Stress over 30 days" role="img"></canvas>
+  <canvas id="chart-sleep_hours" height="120" aria-label="Sleep hours over 30 days" role="img"></canvas>
+</section>
+
+{% if assessments %}
+<section class="card">
+  <h2>Your latest questionnaires</h2>
+  <ul>{% for name, a in assessments.items %}<li>{{ name }}: score {{ a.score }} ({{ a.date|date:"j M Y" }})</li>{% endfor %}</ul>
+  <p class="muted">These are for your own reflection, not a diagnosis.</p>
+</section>
+{% endif %}
+
+{% if suggestions %}
+<section class="card">
+  <h2>Suggested for you</h2>
+  {% for s in suggestions %}<div class="card"><strong>{{ s.title }}</strong>{% if s.reason %}<p class="muted">{{ s.reason }}</p>{% endif %}</div>{% endfor %}
+</section>
+{% endif %}
+
+{{ chart_data|json_script:"chart-data" }}
+<script>
+  const data = JSON.parse(document.getElementById("chart-data").textContent);
+  const defs = [["mood","Mood",1,5],["energy","Energy",1,5],["stress","Stress",1,5],["sleep_hours","Sleep (hours)",0,12]];
+  defs.forEach(([key, label, min, max]) => {
+    new Chart(document.getElementById("chart-" + key), {
+      type: "line",
+      data: { labels: data.labels, datasets: [{ label, data: data[key], spanGaps: true, tension: 0.3 }] },
+      options: { scales: { y: { min, max } }, plugins: { legend: { display: false }, title: { display: true, text: label } } }
+    });
+  });
+</script>
+{% endblock %}
