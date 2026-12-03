@@ -1,6 +1,12 @@
-"""URL routes for the research app (mounted at /research/). Add routes here."""
-from django.urls import path  # noqa: F401
+"""URL routes for the research app (mounted at /research/). Staff only."""
+from django.urls import path
+
+from . import views
 
 app_name = "research"
 
-urlpatterns = []
+urlpatterns = [
+    path("", views.dashboard, name="dashboard"),
+    path("export/", views.export_index, name="export"),
+    path("export/<slug:dataset>.csv", views.export_csv, name="export_csv"),
+]

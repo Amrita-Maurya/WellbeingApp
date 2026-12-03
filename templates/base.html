@@ -23,6 +23,7 @@
             <li><a href="{% url 'home' %}">Today</a></li>
             <li><a href="{% url 'tracking:check_in' %}">Check in</a></li>
             <li><a href="{% url 'tracking:dashboard' %}">Trends</a></li>
+            {% if user.is_staff %}<li><a href="{% url 'research:dashboard' %}">Research</a></li>{% endif %}
             {# Add new feature links here, one <li> each. #}
             <li>
               <form method="post" action="{% url 'accounts:logout' %}">

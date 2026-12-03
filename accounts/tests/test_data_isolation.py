@@ -83,7 +83,7 @@ def test_download_and_privacy_work_without_consent(db):
 
 def test_privacy_page_is_public_and_covers_the_promises(db):
     html = Client().get(reverse("accounts:privacy")).content.decode()
-    for phrase in ["no ads", "never sell", "Delete my account", "anonymised", "Download"]:
+    for phrase in ["no ads", "never sell", "Delete my account", "de-identified", "Download"]:
         assert phrase.lower() in html.lower()
 
 

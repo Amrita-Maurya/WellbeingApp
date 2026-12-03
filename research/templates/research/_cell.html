@@ -1,0 +1,1 @@
+{% if c.suppressed %}<span class="muted" title="Fewer than {{ min_group }} users">&lt;{{ min_group }} users</span>{% elif c.value is None %}–{% else %}{{ c.value }}{% endif %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Research dashboard · Wellbeing{% endblock %}
+{% block content %}
+{% if has_demo %}
+<div class="panel" role="alert" style="border:2px solid #b45309;background:#fffbeb">
+  <strong>DEMO DATA: SIMULATED, NOT REAL PARTICIPANTS</strong>
+  <p class="small">Simulated users are included in the numbers below. <a href="?demo=0">Hide them</a>.</p>
+</div>
+{% elif not include_demo %}
+<p class="small">Simulated demo users are hidden. <a href="?">Show them</a>.</p>
+{% endif %}
+
+<h1>Research dashboard</h1>
+<p class="small">Aggregates only, for people who opted in to research. Any group with fewer than {{ min_group }} users is hidden. No individual records or free text are shown.
+  <a href="{% url 'research:export' %}">Export de-identified CSV</a></p>
+
+{% if unavailable %}
+<div class="panel"><p class="small">Not available yet:</p>
+  <ul class="small">{% for p in unavailable %}<li>{{ p }}</li>{% endfor %}</ul></div>
+{% endif %}
+
+<h2>Participants</h2>
+<p>Users who opted in: <strong>{% include "research/_cell.html" with c=users %}</strong></p>
+
+<h2>Check-in completion (last {{ window_days }} days)</h2>
+<p>Share of days with a check-in, counting from each person's first day.</p>
+<table class="compact">
+  <tr><th>Period</th><th>Completion %</th></tr>
+  {% for w in completion.weeks %}<tr><td>{{ w.from|date:"j M" }} – {{ w.to|date:"j M" }}</td><td>{% include "research/_cell.html" with c=w.rate %}</td></tr>{% endfor %}
+  <tr><td><strong>All {{ window_days }} days</strong></td><td>{% include "research/_cell.html" with c=completion.overall %}</td></tr>
+</table>
+
+<h2>Daily active users</h2>
+<p class="small">People with any activity that day (check-in, exercise or questionnaire).</p>
+<table class="compact">
+  <tr><th>Day</th><th>Active users</th></tr>
+  {% for d in daily_active %}<tr><td>{{ d.date|date:"D j M" }}</td><td>{% include "research/_cell.html" with c=d.users %}</td></tr>{% endfor %}
+</table>
+
+<h2>Exercises</h2>
+{% if exercises %}
+<table class="compact">
+  <tr><th>Exercise</th><th>Sessions</th><th>Mood before</th><th>Mood after</th><th>Change</th></tr>
+  {% for e in exercises %}<tr>
+    <td>{{ e.label }}</td>
+    <td>{% include "research/_cell.html" with c=e.sessions %}</td>
+    <td>{% include "research/_cell.html" with c=e.mood_before %}</td>
+    <td>{% include "research/_cell.html" with c=e.mood_after %}</td>
+    <td>{% if e.mood_delta is not None %}{{ e.mood_delta }}{% else %}–{% endif %}</td>
+  </tr>{% endfor %}
+</table>
+<p class="small">Mood figures average each person first, then average across people.</p>
+{% else %}<p class="small">No exercise data.</p>{% endif %}
+
+<h2>Questionnaires: first vs latest</h2>
+{% if assessments %}
+<table class="compact">
+  <tr><th>Questionnaire</th><th>Mean first</th><th>Mean latest</th></tr>
+  {% for a in assessments %}<tr><td>{{ a.label }}</td><td>{% include "research/_cell.html" with c=a.first %}</td><td>{% include "research/_cell.html" with c=a.latest %}</td></tr>{% endfor %}
+</table>
+<p class="small">Only people with at least two results are included. Scores are for research summaries, not diagnoses.</p>
+{% else %}<p class="small">No questionnaire data.</p>{% endif %}
+
+<h2>Safety events by type and day (last {{ window_days }} days)</h2>
+{% if safety and safety.days %}
+<div style="overflow-x:auto"><table class="compact">
+  <tr><th>Day</th>{% for t in safety.triggers %}<th>{{ t }}</th>{% endfor %}</tr>
+  {% for row in safety.days %}<tr><td>{{ row.date|date:"D j M" }}</td>{% for c in row.cells %}<td>{% if c %}{% include "research/_cell.html" %}{% endif %}</td>{% endfor %}</tr>{% endfor %}
+</table></div>
+{% else %}<p class="small">No events in this period.</p>{% endif %}
+{% endblock %}

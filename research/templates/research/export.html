@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Export · Wellbeing research{% endblock %}
+{% block content %}
+<h1>Export de-identified data</h1>
+<p>Only people who opted in to research are included. Each person appears as a random code, not a username or id. Notes, free text, questionnaire item answers and times of day are never exported. Dates only.</p>
+<p class="small">These files are row-level. Treat them as confidential, keep them off shared drives, and do not try to link them back to people. Participants who delete their account can no longer be linked to files exported earlier.</p>
+<ul>
+  {% for name, ok in items %}
+    <li>{% if ok %}<a href="{% url 'research:export_csv' dataset=name %}{% if not include_demo %}?demo=0{% endif %}">{{ name }}.csv</a>{% else %}{{ name }}.csv <span class="muted">(not available yet)</span>{% endif %}</li>
+  {% endfor %}
+</ul>
+<p>Simulated demo users, if present, are included and marked <code>is_simulated = True</code>. Add <code>?demo=0</code> to leave them out.
+  <a href="{% url 'research:dashboard' %}">Back to dashboard</a></p>
+{% endblock %}
