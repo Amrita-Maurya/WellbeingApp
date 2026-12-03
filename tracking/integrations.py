@@ -8,8 +8,8 @@ logger = logging.getLogger(__name__)
 
 
 def latest_assessments(user):
-    """Latest PHQ-9 and GAD-7 rows. ASSUMES Assessment has `kind`, `score`,
-    `created_at` (adjust here if B's field names differ)."""
+    """Latest PHQ-9 and GAD-7 rows. Per the contract Assessment has `kind`,
+    `total`, `created_at`."""
     try:
         Assessment = apps.get_model("assessments", "Assessment")
         rows = Assessment.objects.filter(user=user).order_by("-created_at")
@@ -17,7 +17,7 @@ def latest_assessments(user):
         for key, label in (("phq", "PHQ-9"), ("gad", "GAD-7")):
             row = next((r for r in rows if key in str(r.kind).lower()), None)
             if row:
-                out[label] = {"score": row.score, "date": row.created_at}
+                out[label] = {"score": row.total, "date": row.created_at}
         return out
     except Exception:
         logger.info("assessments not available for dashboard", exc_info=True)

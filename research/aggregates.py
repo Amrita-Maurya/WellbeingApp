@@ -103,11 +103,26 @@ def completion(people, today):
 
 
 def _exercise_labels(src, exercise_ids):
+    """Readable names. exercise_slug is a plain string, so look the title up in C's library."""
     field = src.field("exercise")
     if field.is_relation and field.related_model:
         objs = field.related_model._default_manager.filter(pk__in=exercise_ids)
         return {o.pk: str(o) for o in objs}
-    return {e: str(e) for e in exercise_ids}
+    try:
+        from exercises.services import get_exercise
+    except Exception:
+        get_exercise = None
+    labels = {}
+    for slug in exercise_ids:
+        title = None
+        if get_exercise:
+            try:
+                ex = get_exercise(slug)
+                title = ex.get("title") if isinstance(ex, dict) else getattr(ex, "title", None)
+            except Exception:
+                title = None
+        labels[slug] = str(title or slug)
+    return labels
 
 
 def exercises(ids):

@@ -137,13 +137,11 @@ def test_completion_rate_is_a_share_of_eligible_days(staff):
 @pytest.mark.parametrize("n_users,visible", [(4, False), (5, True)])
 def test_exercise_groups_are_suppressed(staff, n_users, visible):
     need("session")
-    from exercises.models import Exercise
-
-    ex = Exercise.objects.create(title="Box breathing")
+    ex = "box-breathing"
     for u in people(n_users):
         sources.create_row("session", u, exercise=ex, before=2, after=4, when=at(1))
     row = dash(staff).context["exercises"][0]
-    assert row["label"] == "Box breathing"
+    assert row["label"] == "box-breathing"
     assert (row["sessions"]["value"] is not None) is visible
     assert (row["mood_before"]["value"] is not None) is visible
     if visible:
@@ -154,9 +152,7 @@ def test_exercise_groups_are_suppressed(staff, n_users, visible):
 
 def test_mood_is_averaged_per_user_not_per_session(staff):
     need("session")
-    from exercises.models import Exercise
-
-    ex = Exercise.objects.create(title="Walk")
+    ex = "walk"
     users = people(5)
     for _ in range(10):  # one heavy user must not dominate
         sources.create_row("session", users[0], exercise=ex, before=1, after=1, when=at(1))
@@ -276,9 +272,7 @@ def test_csv_formula_injection_is_neutralised():
 
 def test_other_tables_use_same_code_and_dates_only(staff):
     need("session", "assessment", "event")
-    from exercises.models import Exercise
-
-    ex = Exercise.objects.create(title="=EVIL()")
+    ex = "=EVIL()"
     u = person("solo")
     sources.create_row("session", u, exercise=ex, before=2, after=3, when=at(1, 15))
     sources.create_row("assessment", u, kind="PHQ9", score=8, when=at(1, 15))
@@ -360,9 +354,6 @@ def test_remove_deletes_only_marked_demo_users(db):
 
 def test_seed_fills_other_apps_when_available(db):
     need("session", "assessment", "event")
-    from exercises.models import Exercise
-
-    Exercise.objects.create(title="Breathing")
     seed()
     for name in ("session", "assessment", "event"):
         src = sources.source(name)

@@ -22,6 +22,38 @@ def clamp(x, lo, hi):
     return max(lo, min(hi, x))
 
 
+# Used only if exercises.services.list_exercises() is not available yet.
+FALLBACK_SLUGS = ["paced-breathing", "grounding-54321", "thought-record",
+                  "behavioural-activation", "three-good-things", "sleep-wind-down"]
+BANDS = {
+    "PHQ9": [(4, "minimal"), (9, "mild"), (14, "moderate"), (19, "moderately severe"), (27, "severe")],
+    "GAD7": [(4, "minimal"), (9, "mild"), (14, "moderate"), (21, "severe")],
+}
+
+
+def band_for(kind, total):
+    return next(name for top, name in BANDS[kind] if total <= top)
+
+
+def split_total(total, n_items, rng):
+    """Spread a total over n items (0-3 each) so the item answers add up to it."""
+    items = [0] * n_items
+    for _ in range(min(total, 3 * n_items)):
+        choices = [i for i, v in enumerate(items) if v < 3]
+        items[rng.choice(choices)] += 1
+    return items
+
+
+def exercise_slugs():
+    try:
+        from exercises.services import list_exercises
+
+        slugs = [e["slug"] if isinstance(e, dict) else e.slug for e in list_exercises()]
+    except Exception:
+        slugs = []
+    return slugs or FALLBACK_SLUGS
+
+
 class Command(BaseCommand):
     help = "Create 30 clearly SIMULATED demo users (demo_001..demo_030) with 4 weeks of data."
 
@@ -80,10 +112,15 @@ class Command(BaseCommand):
                 if step == 1 and rng.random() < 0.3:
                     continue  # some people never repeat the questionnaire
                 shrink = 0 if step == 0 else rng.uniform(0.6, 1.0)
-                for key, score, cap in (("phq", phq, 27), ("gad", gad, 21)):
-                    value = clamp(round(score * (1 - 0.25 * shrink) + rng.gauss(0, 1.2)), 0, cap)
-                    sources.create_row("assessment", u, kind=sources.SEED_KIND[key], score=value,
-                                       when=at(start + timedelta(days=day)))
+                for key, score, cap in (("phq", phq, 24), ("gad", gad, 21)):  # PHQ-9: item 9 stays 0
+                    total = clamp(round(score * (1 - 0.25 * shrink) + rng.gauss(0, 1.2)), 0, cap)
+                    kind = sources.SEED_KIND[key]
+                    answers = split_total(total, 8, rng) + [0] if key == "phq" else split_total(total, 7, rng)
+                    sources.create_row(
+                        "assessment", u, kind=kind, score=total, when=at(start + timedelta(days=day)),
+                        extra={"answers": answers, "band": band_for(kind, total),
+                               "item9": 0 if key == "phq" else None},
+                    )
                     n += 1
         return n
 
@@ -92,16 +129,20 @@ class Command(BaseCommand):
         if not src:
             raise RuntimeError("exercise session model not available")
         field = src.field("exercise")
-        exercises = list(field.related_model._default_manager.all()[:5]) if field.is_relation else []
-        if not exercises:
-            raise RuntimeError("no Exercise rows to attach sessions to (seed C's exercises first)")
+        if field.is_relation:  # tolerate an FK version of the field
+            choices = list(field.related_model._default_manager.all()[:5])
+            if not choices:
+                raise RuntimeError("no Exercise rows to attach sessions to")
+        else:
+            choices = exercise_slugs()
         n = 0
         for u in users:
             for _ in range(rng.randint(0, 6)):
                 before = rng.randint(1, 4)
                 after = None if rng.random() < 0.1 else clamp(round(before + rng.gauss(0.6, 0.7)), 1, 5)
-                sources.create_row("session", u, exercise=rng.choice(exercises), before=before, after=after,
-                                   when=at(start + timedelta(days=rng.randint(0, DAYS - 1)), rng.randint(8, 21)))
+                sources.create_row("session", u, exercise=rng.choice(choices), before=before, after=after,
+                                   when=at(start + timedelta(days=rng.randint(0, DAYS - 1)), rng.randint(8, 21)),
+                                   extra={"helpful": rng.randint(2, 5), "payload": {}})
                 n += 1
         return n
 

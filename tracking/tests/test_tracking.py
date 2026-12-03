@@ -153,3 +153,13 @@ def test_chart_series_30_days_with_gaps(user):
     make(user, timezone.localdate(), mood=4)
     s = stats.chart_series(user, timezone.localdate())
     assert len(s["labels"]) == 30 and s["mood"][-1] == 4.0 and s["mood"][0] is None
+
+
+def test_dashboard_shows_latest_assessment_total_when_model_exists(client_in, user):
+    from research import sources
+
+    if sources.source("assessment") is None:
+        pytest.skip("assessments.Assessment not merged yet")
+    sources.create_row("assessment", user, kind="PHQ9", score=12, when=timezone.now())
+    resp = client_in.get(reverse("tracking:dashboard"))
+    assert resp.context["assessments"]["PHQ-9"]["score"] == 12
