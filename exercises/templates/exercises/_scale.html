@@ -1,0 +1,13 @@
+{# A 1-to-5 optional scale. Pass: name, legend, low, high. #}
+<fieldset class="ex-scale">
+  <legend>{{ legend }}</legend>
+  <div class="ex-scale-options">
+    {% for i in "12345" %}
+    <label class="ex-scale-option">
+      <input type="radio" name="{{ name }}" value="{{ i }}">
+      <span class="ex-scale-num">{{ i }}</span>
+    </label>
+    {% endfor %}
+  </div>
+  <p class="ex-scale-ends"><span>1 = {{ low }}</span><span>5 = {{ high }}</span></p>
+</fieldset>

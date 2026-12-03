@@ -1,0 +1,13 @@
+{# An optional 0-to-10 rating. Pass: name, legend. Needs intensity_values in the context. #}
+<fieldset class="ex-scale ex-intensity">
+  <legend>{{ legend }}</legend>
+  <div class="ex-scale-options">
+    {% for i in intensity_values %}
+    <label class="ex-scale-option">
+      <input type="radio" name="{{ name }}" value="{{ i }}">
+      <span class="ex-scale-num">{{ i }}</span>
+    </label>
+    {% endfor %}
+  </div>
+  <p class="ex-scale-ends"><span>0 = not at all</span><span>10 = very strong</span></p>
+</fieldset>

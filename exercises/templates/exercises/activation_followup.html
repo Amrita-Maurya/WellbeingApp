@@ -1,0 +1,34 @@
+{% extends base_template %}
+{% load static %}
+{% block title %}{{ exercise.title }}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'exercises/exercises.css' %}">
+
+<div class="ex" data-exercise="behavioural-activation-followup">
+<p class="ex-leave"><a href="/">Leave this exercise</a> <span class="ex-small">Nothing is saved unless you press a button below.</span></p>
+
+<form method="post" data-followup-form>
+  {% csrf_token %}
+  <input type="hidden" name="form" value="followup">
+
+  <h1>How did it go?</h1>
+  <p>Last time, you planned: <strong>{{ pending_activity }}</strong></p>
+  <p class="ex-note">Any answer is okay. Plans change, and some days are harder than others.</p>
+
+  <fieldset>
+    <legend>Did you do it?</legend>
+    {% for key, label in followup_choices %}
+    <label class="ex-inline ex-block"><input type="radio" name="did_it" value="{{ key }}"> {{ label }}</label>
+    {% endfor %}
+  </fieldset>
+
+  {% include "exercises/_scale.html" with name="felt" legend="How did it feel? (optional)" low="Very low" high="Very good" %}
+
+  <p>
+    <button type="submit" class="ex-btn">Save</button>
+    <button type="submit" class="ex-btn ex-btn-quiet" name="skip_followup" value="1">Skip</button>
+  </p>
+  <p class="ex-small">{{ exercise.disclaimer }}</p>
+</form>
+</div>
+{% endblock %}

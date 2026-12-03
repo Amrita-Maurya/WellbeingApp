@@ -1,0 +1,104 @@
+{% extends base_template %}
+{% load static %}
+{% block title %}{{ exercise.title }}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'exercises/exercises.css' %}">
+
+<div class="ex" data-exercise="paced-breathing">
+<form method="post" data-exercise-form>
+  {% csrf_token %}
+  <input type="hidden" name="stopped_early" value="0">
+
+  {# 1. Before: intro and optional mood question #}
+  <section class="ex-section" data-section="before">
+    <h1>{{ exercise.title }}</h1>
+    <p>{{ exercise.purpose }}</p>
+    <p class="ex-note"><strong>Before you start.</strong> {{ exercise.skip_if }}</p>
+    <p class="ex-note">The timing in this guide is only a gentle starting point. It is not a prescribed or clinically tested pattern, so please breathe at whatever pace feels comfortable.</p>
+
+    <p class="ex-subhead">What you will do</p>
+    <ol>
+      {% for step in exercise.steps %}<li>{{ step }}</li>{% endfor %}
+    </ol>
+
+    {% include "exercises/_scale.html" with name="mood_before" legend="How are you feeling right now? (optional)" low="Very low" high="Very good" %}
+
+    <p>
+      <button type="button" class="ex-btn ex-needs-js" data-goto="exercise">Continue</button>
+      <button type="button" class="ex-btn ex-btn-quiet ex-needs-js" data-goto="exercise" data-clear="mood_before">Skip</button>
+    </p>
+    <p class="ex-small">{{ exercise.disclaimer }}</p>
+  </section>
+
+  {# 2. The guide #}
+  <section class="ex-section" data-section="exercise">
+    <h2>Your breathing guide</h2>
+
+    <fieldset>
+      <legend>How long would you like to take?</legend>
+      {% for m in plan.minutes_choices %}
+      <label class="ex-inline">
+        <input type="radio" name="minutes" value="{{ m }}"{% if m == plan.default_minutes %} checked{% endif %}>
+        {{ m }} minute{{ m|pluralize }}
+      </label>
+      {% endfor %}
+    </fieldset>
+
+    <p>
+      <label class="ex-inline">
+        <input type="checkbox" name="reduce_motion" value="1" data-reduce-motion>
+        Text-only cues (no animation)
+      </label>
+    </p>
+
+    <p class="ex-small">
+      Pattern: breathe in {{ plan.pattern.inhale }} seconds{% if plan.pattern.hold %}, hold {{ plan.pattern.hold }} seconds{% endif %}, breathe out {{ plan.pattern.exhale }} seconds.
+    </p>
+
+    <div class="ex-stage">
+      <div class="ex-circle-wrap">
+        <div class="ex-circle" data-circle aria-hidden="true"></div>
+        <div class="ex-cue-wrap">
+          <p class="ex-cue" data-cue role="status">Press Start when you are ready.</p>
+          <p class="ex-count" data-count aria-hidden="true"></p>
+        </div>
+      </div>
+      <p class="ex-remaining" data-remaining aria-hidden="true"></p>
+    </div>
+
+    <p class="ex-note">If you feel dizzy or uncomfortable at any point, press Stop and breathe in your usual way. You can stop at any time.</p>
+
+    <noscript>
+      <p class="ex-note">The guided timer needs JavaScript. You can still do this exercise by following the steps on the previous screen and breathing at a comfortable pace.</p>
+    </noscript>
+
+    <p class="ex-note" data-stop-message hidden>Thank you for listening to your body. Stopping is completely fine. Breathe in your usual way and rest for a moment if you like. If the dizzy or uncomfortable feeling does not pass, please talk to someone you trust or a doctor.</p>
+    <p class="ex-note" data-done-message hidden>Well done for taking this time for yourself. When you are ready, you can continue.</p>
+
+    <p>
+      <button type="button" class="ex-btn ex-needs-js" data-toggle>Start</button>
+      <button type="button" class="ex-btn ex-btn-quiet ex-needs-js" data-goto="after" data-continue hidden>Continue</button>
+    </p>
+  </section>
+
+  {# 3. After: optional questions, then save #}
+  <section class="ex-section" data-section="after">
+    <h2>How are you feeling now?</h2>
+    <p>Both questions are optional.</p>
+
+    {% include "exercises/_scale.html" with name="mood_after" legend="How are you feeling now?" low="Very low" high="Very good" %}
+    {% include "exercises/_scale.html" with name="helpful" legend="Did this help?" low="Not at all" high="A lot" %}
+
+    <p>
+      <button type="submit" class="ex-btn">Finish</button>
+      <button type="submit" class="ex-btn ex-btn-quiet" name="skip_after" value="1">Skip and finish</button>
+    </p>
+    <p class="ex-small">{{ exercise.disclaimer }}</p>
+  </section>
+</form>
+</div>
+
+{{ plan|json_script:"breathing-plan" }}
+<script src="{% static 'exercises/exercise-flow.js' %}"></script>
+<script src="{% static 'exercises/breathing.js' %}"></script>
+{% endblock %}

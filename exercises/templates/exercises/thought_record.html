@@ -1,0 +1,98 @@
+{% extends base_template %}
+{% load static %}
+{% block title %}{{ exercise.title }}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'exercises/exercises.css' %}">
+
+<div class="ex" data-exercise="thought-record">
+<p class="ex-leave"><a href="/">Leave this exercise</a> <span class="ex-small">Nothing is saved unless you press Finish at the end.</span></p>
+
+<form method="post" data-exercise-form>
+  {% csrf_token %}
+
+  {# 1. Before: intro and optional mood question #}
+  <section class="ex-section" data-section="before">
+    <h1>{{ exercise.title }}</h1>
+    <p>{{ exercise.purpose }}</p>
+    <p class="ex-note"><strong>Before you start.</strong> {{ exercise.skip_if }}</p>
+    <p class="ex-note">This is optional, and there are no right or wrong answers. You can leave any box empty and move on. You do not need to include names or other details that identify people.</p>
+
+    {% include "exercises/_scale.html" with name="mood_before" legend="How are you feeling right now? (optional)" low="Very low" high="Very good" %}
+
+    <p>
+      <button type="button" class="ex-btn ex-needs-js" data-goto="exercise">Continue</button>
+      <button type="button" class="ex-btn ex-btn-quiet ex-needs-js" data-goto="exercise" data-clear="mood_before">Skip</button>
+    </p>
+    <p class="ex-small">{{ exercise.disclaimer }}</p>
+  </section>
+
+  {# 2. The seven steps, one at a time with JavaScript, all visible without it. The prompts come from the exercise library. #}
+  <section class="ex-section" data-section="exercise">
+    <h2>Take your time</h2>
+    <p class="ex-small">Write as much or as little as you like. You can go back, skip a step, or finish early.</p>
+    <p class="ex-progress ex-needs-js" data-progress></p>
+
+    <div class="ex-panel" data-panel>
+      <label class="ex-prompt" for="id_situation" data-prompt>{{ exercise.steps.0 }}</label>
+      <textarea id="id_situation" name="situation" rows="4" maxlength="1000"></textarea>
+    </div>
+
+    <div class="ex-panel" data-panel>
+      <label class="ex-prompt" for="id_thought" data-prompt>{{ exercise.steps.1 }}</label>
+      <textarea id="id_thought" name="thought" rows="4" maxlength="1000"></textarea>
+    </div>
+
+    <div class="ex-panel" data-panel>
+      <p class="ex-prompt" data-prompt>{{ exercise.steps.2 }}</p>
+      <label class="ex-field-label" for="id_emotion">The feeling (for example: sad, worried, ashamed)</label>
+      <input type="text" id="id_emotion" name="emotion" maxlength="100" autocomplete="off">
+      {% include "exercises/_intensity.html" with name="intensity_before" legend="How strong is it? (optional)" %}
+    </div>
+
+    <div class="ex-panel" data-panel>
+      <label class="ex-prompt" for="id_evidence_for" data-prompt>{{ exercise.steps.3 }}</label>
+      <textarea id="id_evidence_for" name="evidence_for" rows="4" maxlength="1000"></textarea>
+    </div>
+
+    <div class="ex-panel" data-panel>
+      <label class="ex-prompt" for="id_evidence_against" data-prompt>{{ exercise.steps.4 }}</label>
+      <textarea id="id_evidence_against" name="evidence_against" rows="4" maxlength="1000"></textarea>
+    </div>
+
+    <div class="ex-panel" data-panel>
+      <label class="ex-prompt" for="id_alternative_thought" data-prompt>{{ exercise.steps.5 }}</label>
+      <textarea id="id_alternative_thought" name="alternative_thought" rows="4" maxlength="1000"></textarea>
+    </div>
+
+    <div class="ex-panel" data-panel>
+      <p class="ex-prompt" data-prompt>{{ exercise.steps.6 }}</p>
+      {% include "exercises/_intensity.html" with name="intensity_after" legend="How strong is the feeling now? (optional)" %}
+    </div>
+
+    <p>
+      <button type="button" class="ex-btn ex-btn-quiet ex-needs-js" data-prev>Back</button>
+      <button type="button" class="ex-btn ex-needs-js" data-next>Next</button>
+      <button type="button" class="ex-btn ex-btn-quiet ex-needs-js" data-goto="after">Finish early</button>
+    </p>
+  </section>
+
+  {# 3. After: optional questions, then save #}
+  <section class="ex-section" data-section="after">
+    <h2>How are you feeling now?</h2>
+    <p>Both questions are optional. Finish saves what you have written so far. To leave without saving, use "Leave this exercise" at the top.</p>
+
+    {% include "exercises/_scale.html" with name="mood_after" legend="How are you feeling now?" low="Very low" high="Very good" %}
+    {% include "exercises/_scale.html" with name="helpful" legend="Did this help?" low="Not at all" high="A lot" %}
+
+    <p>
+      <button type="submit" class="ex-btn">Finish</button>
+      <button type="submit" class="ex-btn ex-btn-quiet" name="skip_after" value="1">Skip and finish</button>
+    </p>
+    <p class="ex-small">{{ exercise.disclaimer }}</p>
+  </section>
+</form>
+</div>
+
+<script src="{% static 'exercises/exercise-flow.js' %}"></script>
+<script src="{% static 'exercises/thought-record.js' %}"></script>
+{% endblock %}

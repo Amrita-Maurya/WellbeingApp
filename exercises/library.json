@@ -1,0 +1,118 @@
+{
+  "version": "exercises-v1-draft",
+  "exercises": [
+    {
+      "slug": "paced-breathing",
+      "title": "Paced breathing",
+      "purpose": "A short, slow-breathing exercise to help you pause and settle when things feel tense.",
+      "when_to_use": "When you feel stressed, restless or on edge, or before something that makes you nervous.",
+      "duration_minutes": 2,
+      "steps": [
+        "Sit or lie in a position that feels comfortable. You can close your eyes or look at one spot.",
+        "Start the guide. Follow the circle or the text cues on the screen.",
+        "Breathe in gently through your nose as the circle grows.",
+        "Pause briefly when the guide says hold.",
+        "Breathe out slowly, a little longer than you breathed in.",
+        "Keep following the guide until the timer ends. If your mind wanders, that is normal. Just return to the next breath."
+      ],
+      "skip_if": "Skip it or stop at any time if slow breathing makes you feel dizzy, lightheaded or more anxious, or if you have a breathing condition. In that case, breathe in your usual way. You are always free to stop.",
+      "evidence_note": "Slow paced breathing: modest, mixed evidence for stress/anxiety in adults (meta-analyses, moderate bias risk; one large placebo-controlled RCT found no added benefit); our 4-4-6 hold pattern is not directly tested; not a treatment.",
+      "tags": ["high_stress", "anxiety"],
+      "disclaimer": "This is a self-help activity. It does not replace professional help."
+    },
+    {
+      "slug": "grounding",
+      "title": "5-4-3-2-1 grounding",
+      "purpose": "A gentle way to bring your attention to the present moment by noticing what is around you.",
+      "when_to_use": "When your thoughts feel fast, you feel anxious, or you feel overwhelmed and want to slow down.",
+      "duration_minutes": 3,
+      "steps": [
+        "Take one slow breath in and out.",
+        "Look around and name 5 things you can see.",
+        "Notice 4 things you can feel, such as the chair under you, your clothes, or the floor under your feet.",
+        "Listen for 3 things you can hear.",
+        "Notice 2 things you can smell. If you cannot smell anything, name 2 smells you like.",
+        "Name 1 thing you can taste, or 1 good thing about yourself.",
+        "Take one more slow breath and notice how you feel."
+      ],
+      "skip_if": "You can skip any step that feels uncomfortable. If paying attention to your body feels unpleasant, focus only on things around you. Stop whenever you want.",
+      "evidence_note": "5-4-3-2-1 sensory grounding: very limited direct evidence (one small uncontrolled student study; grounding generally lacks formal efficacy trials); related mindfulness research is not proof for this exercise; general self-help only, not treatment. [VERIFY]",
+      "tags": ["anxiety", "high_stress"],
+      "disclaimer": "This is a self-help activity. It does not replace professional help."
+    },
+    {
+      "slug": "thought-record",
+      "title": "Thought record",
+      "purpose": "A step-by-step way to look at a difficult thought and see whether there might be another way to view the situation.",
+      "when_to_use": "When a worrying or harsh thought keeps coming back and you would like to look at it more calmly.",
+      "duration_minutes": 10,
+      "steps": [
+        "Describe the situation: what happened, where and when? Stick to the facts.",
+        "Write the thought that came into your mind.",
+        "Name the feeling and rate how strong it is, from 0 to 10.",
+        "Write what supports this thought.",
+        "Write what does not fit with this thought.",
+        "Write a more balanced thought that takes both sides into account.",
+        "Rate the feeling again, from 0 to 10. It is fine if the number has not changed."
+      ],
+      "skip_if": "Skip it if you feel overwhelmed or very low right now, because it asks you to look closely at difficult thoughts. Try breathing or grounding first, or talk to someone you trust. If these thoughts are heavy or frequent, a counsellor can help you go through them.",
+      "evidence_note": "Thought record (CBT): no verified trial of a stand-alone self-guided thought record; one large app RCT found no added benefit from its cognitive-restructuring module. Broader CBT evidence is for full programmes. Reflective tool, not therapy. [VERIFY]",
+      "tags": ["low_mood", "anxiety"],
+      "disclaimer": "This is a self-help activity. It does not replace professional help."
+    },
+    {
+      "slug": "behavioural-activation",
+      "title": "Behavioural activation planner",
+      "purpose": "Plan one small, doable activity that might bring a bit of enjoyment, achievement or connection into your day.",
+      "when_to_use": "When your mood or energy is low and it is hard to get started on things.",
+      "duration_minutes": 5,
+      "steps": [
+        "Choose one small activity. It could be something you usually enjoy, something that gives you a sense of achievement, or time with someone you like.",
+        "Make it small enough that it feels easy, even on a tired day.",
+        "Pick a time for it today or tomorrow.",
+        "Think about what you need to get started, and who you could tell about your plan.",
+        "Afterwards, come back and note how it went. Any amount counts, and it is fine if it did not go as planned."
+      ],
+      "skip_if": "Choose something very small if you are tired or unwell, or skip it for today. Please avoid activities that could put you or others at risk.",
+      "evidence_note": "Behavioural activation planner: therapist-delivered BA has moderate-certainty evidence in clinical depression; evidence for unguided digital planners is limited (small pilots, high attrition); not a treatment. [VERIFY]",
+      "tags": ["low_mood", "low_energy"],
+      "disclaimer": "This is a self-help activity. It does not replace professional help."
+    },
+    {
+      "slug": "three-good-things",
+      "title": "Three good things",
+      "purpose": "A short reflection on a few things that went okay today, however small.",
+      "when_to_use": "At the end of the day, or any time you would like to notice something positive.",
+      "duration_minutes": 5,
+      "steps": [
+        "Think of three things from today that went okay or felt a little good. Small things count, like a warm drink or a kind message.",
+        "You can write them on paper or just think about them.",
+        "For each one, think about why it happened or what it meant to you.",
+        "Take a moment to notice how you feel as you think about them."
+      ],
+      "skip_if": "If it feels hard to find anything today, that is okay. Choose something very small, or skip it and try again another day.",
+      "evidence_note": "Three Good Things: an early online RCT found benefits, but later replications found no advantage over placebo; broader gratitude research shows small, mixed effects. Offered as a brief reflection activity, not treatment. [VERIFY]",
+      "tags": ["low_mood"],
+      "disclaimer": "This is a self-help activity. It does not replace professional help."
+    },
+    {
+      "slug": "sleep-wind-down",
+      "title": "Sleep wind-down",
+      "purpose": "A calm routine to help you slow down before bed.",
+      "when_to_use": "When you have been sleeping poorly, or in the evening when your mind feels busy.",
+      "duration_minutes": 10,
+      "steps": [
+        "Choose a time to start winding down before bed.",
+        "Dim the lights and put your phone or screens away, or lower their brightness.",
+        "Do something calm that you enjoy, like reading, soft music or a warm wash.",
+        "If thoughts about tomorrow are on your mind, jot them on paper so you can leave them until morning.",
+        "Take a few slow breaths.",
+        "Go to bed when you feel sleepy."
+      ],
+      "skip_if": "Skip any step that does not fit your day or your situation. If sleep problems carry on for a long time, it is a good idea to talk to a doctor or counsellor.",
+      "evidence_note": "Sleep wind-down: no direct trial of a simple self-guided routine; related sleep-hygiene and relaxation evidence is mostly subjective, heterogeneous or from clinical samples, and a general-adult app trial found no group difference. Not a treatment for insomnia. [VERIFY]",
+      "tags": ["poor_sleep", "high_stress"],
+      "disclaimer": "This is a self-help activity. It does not replace professional help."
+    }
+  ]
+}

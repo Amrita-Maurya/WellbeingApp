@@ -1,0 +1,23 @@
+{# TEMPORARY base template for the exercises app. #}
+{# Used only while Person A's base.html does not exist (see views._base_template_name). #}
+{# Delete this file, and the fallback in views.py, once A's base.html is merged. #}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Exercises{% endblock %}</title>
+</head>
+<body>
+  <header>
+    {# The contract says every page has an always-visible link to /crisis/. #}
+    <a href="/crisis/">Need help now?</a>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <p>This is a self-help tool, not a substitute for professional care.</p>
+  </footer>
+</body>
+</html>

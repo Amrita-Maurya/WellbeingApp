@@ -2,5 +2,5 @@ from django.shortcuts import render
 
 
 def crisis(request):
-    """Crisis support page. PLACEHOLDER: Person B replaces content, keeps the URL name."""
+    """Crisis page. Public: no login or consent needed. B2 replaces the content."""
     return render(request, "safety/crisis.html")

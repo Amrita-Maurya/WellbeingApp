@@ -1,0 +1,62 @@
+{% extends base_template %}
+{% load static %}
+{% block title %}{{ exercise.title }}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'exercises/exercises.css' %}">
+
+{# Generic, library-driven exercise page. Everything below comes from library.json. #}
+<div class="ex" data-exercise="{{ exercise.slug }}">
+<p class="ex-leave"><a href="/">Leave this exercise</a> <span class="ex-small">Nothing is saved unless you press Finish at the end.</span></p>
+
+<form method="post" data-exercise-form>
+  {% csrf_token %}
+
+  {# 1. Before: intro and optional mood question #}
+  <section class="ex-section" data-section="before">
+    <h1>{{ exercise.title }}</h1>
+    <p>{{ exercise.purpose }}</p>
+    <p class="ex-small">About {{ exercise.duration_minutes }} minutes.</p>
+    <p class="ex-note"><strong>Before you start.</strong> {{ exercise.skip_if }}</p>
+
+    {% include "exercises/_scale.html" with name="mood_before" legend="How are you feeling right now? (optional)" low="Very low" high="Very good" %}
+
+    <p>
+      <button type="button" class="ex-btn ex-needs-js" data-goto="exercise">Continue</button>
+      <button type="button" class="ex-btn ex-btn-quiet ex-needs-js" data-goto="exercise" data-clear="mood_before">Skip</button>
+    </p>
+    <p class="ex-small">{{ exercise.disclaimer }}</p>
+  </section>
+
+  {# 2. The steps. Nothing is typed here: think about each step, or write on paper if you like. #}
+  <section class="ex-section" data-section="exercise">
+    <h2>Take your time</h2>
+    <p class="ex-small">There is no right or wrong way to do this. You can skip any step, or stop whenever you like.</p>
+
+    <ol class="ex-steplist">
+      {% for step in exercise.steps %}<li>{{ step }}</li>{% endfor %}
+    </ol>
+
+    <p>
+      <button type="button" class="ex-btn ex-needs-js" data-goto="after">I have finished</button>
+    </p>
+  </section>
+
+  {# 3. After: optional questions, then save #}
+  <section class="ex-section" data-section="after">
+    <h2>How are you feeling now?</h2>
+    <p>Both questions are optional. Finish saves that you did this exercise. To leave without saving, use "Leave this exercise" at the top.</p>
+
+    {% include "exercises/_scale.html" with name="mood_after" legend="How are you feeling now?" low="Very low" high="Very good" %}
+    {% include "exercises/_scale.html" with name="helpful" legend="Did this help?" low="Not at all" high="A lot" %}
+
+    <p>
+      <button type="submit" class="ex-btn">Finish</button>
+      <button type="submit" class="ex-btn ex-btn-quiet" name="skip_after" value="1">Skip and finish</button>
+    </p>
+    <p class="ex-small">{{ exercise.disclaimer }}</p>
+  </section>
+</form>
+</div>
+
+<script src="{% static 'exercises/exercise-flow.js' %}"></script>
+{% endblock %}

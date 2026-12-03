@@ -1,0 +1,78 @@
+/* Styles for the exercise pages. Self-contained: does not depend on the site CSS. */
+
+.ex { max-width: 40rem; margin: 0 auto; padding: 1rem; color: #1b2a2a; font-size: 1.05rem; line-height: 1.55; }
+.ex [hidden] { display: none !important; }
+.ex h1 { font-size: 1.6rem; margin: 0 0 0.5rem; }
+.ex h2 { font-size: 1.3rem; margin: 0 0 0.5rem; }
+.ex h1:focus, .ex h2:focus { outline: none; }
+.ex-subhead { font-weight: 600; margin: 1rem 0 0.25rem; }
+.ex-small { font-size: 0.9rem; color: #3d4f4f; }
+
+.ex-note { background: #f1f6f5; border-left: 4px solid #4a7f79; padding: 0.6rem 0.8rem; border-radius: 4px; }
+
+.ex fieldset { border: 0; padding: 0; margin: 1rem 0; }
+.ex legend { font-weight: 600; padding: 0; margin-bottom: 0.4rem; }
+.ex-inline { display: inline-flex; align-items: center; gap: 0.4rem; margin-right: 1rem; min-height: 2.75rem; }
+.ex-inline input { width: 1.25rem; height: 1.25rem; }
+
+/* 1-to-5 scale: real radio buttons stretched over a round label, so keyboard and screen readers work */
+.ex-scale-options { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.ex-scale-option { position: relative; display: inline-block; }
+.ex-scale-option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ex-scale-num { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem;
+  border: 2px solid #4a7f79; border-radius: 50%; background: #ffffff; color: #1b2a2a; font-weight: 600; }
+.ex-scale-option input:checked + .ex-scale-num { background: #1f6f68; border-color: #1f6f68; color: #ffffff; }
+.ex-scale-option input:focus-visible + .ex-scale-num { outline: 3px solid #0b57d0; outline-offset: 2px; }
+.ex-scale-ends { display: flex; justify-content: space-between; max-width: 18rem; margin: 0.4rem 0 0; font-size: 0.9rem; color: #3d4f4f; }
+
+/* Buttons */
+.ex-btn { min-height: 3rem; padding: 0.5rem 1.25rem; margin: 0.25rem 0.5rem 0.25rem 0; font-size: 1rem; font-weight: 600;
+  border: 2px solid #1f6f68; border-radius: 0.5rem; background: #1f6f68; color: #ffffff; cursor: pointer; }
+.ex-btn-quiet { background: #ffffff; color: #1f6f68; }
+.ex-btn:hover { filter: brightness(0.95); }
+.ex-btn:focus-visible, .ex-inline input:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+.ex-btn:disabled { opacity: 0.5; cursor: default; }
+
+/* Buttons that only work with JavaScript stay hidden without it */
+.ex-needs-js { display: none; }
+.ex-js .ex-needs-js { display: inline-block; }
+.ex-js p.ex-progress.ex-needs-js { display: block; }
+
+/* Breathing guide */
+.ex-stage { text-align: center; }
+.ex-circle-wrap { position: relative; width: min(70vw, 16rem); aspect-ratio: 1; margin: 1.5rem auto 0.5rem; }
+.ex-circle { position: absolute; inset: 0; border-radius: 50%; background: #cfe8e4; border: 3px solid #4a7f79;
+  transform: scale(0.6); transition-property: transform; transition-timing-function: ease-in-out; transition-duration: 0s; }
+.ex-cue-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0.5rem; }
+.ex-cue { margin: 0; font-size: 1.3rem; font-weight: 600; color: #12332f; }
+.ex-count { margin: 0; min-height: 2.5rem; font-size: 2rem; color: #12332f; }
+.ex-remaining { margin: 0; font-size: 0.9rem; color: #3d4f4f; min-height: 1.4rem; }
+
+/* Text-only mode: no moving circle, just a still ring with words and numbers */
+.ex-reduce-motion .ex-circle { display: none; }
+.ex-reduce-motion .ex-circle-wrap { border: 3px solid #4a7f79; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) {
+  .ex-circle { transition: none !important; }
+}
+
+/* Grounding steps: one at a time with JavaScript, a plain numbered list without it */
+.ex-js .ex-steps { list-style: none; padding: 0; margin: 1rem 0; }
+.ex-js .ex-steps li { font-size: 1.4rem; line-height: 1.4; padding: 1rem; background: #f1f6f5; border-radius: 0.5rem; }
+.ex-progress { font-weight: 600; margin: 1rem 0 0; }
+
+/* Thought record and behavioural activation (free-text exercises) */
+.ex-leave { margin: 0 0 1rem; }
+.ex-leave a { color: #1f6f68; font-weight: 600; }
+.ex-leave a:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+.ex-prompt { display: block; font-weight: 600; margin: 1rem 0 0.4rem; }
+.ex-field-label { display: block; margin: 0.5rem 0 0.25rem; }
+.ex textarea, .ex input[type="text"] { width: 100%; box-sizing: border-box; font: inherit; color: #1b2a2a;
+  padding: 0.6rem; border: 2px solid #4a7f79; border-radius: 0.5rem; background: #ffffff; }
+.ex textarea:focus-visible, .ex input[type="text"]:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+.ex-block { display: flex; margin-right: 0; }
+.ex-intensity .ex-scale-num { width: 2.6rem; height: 2.6rem; }
+.ex-intensity .ex-scale-ends { max-width: 24rem; }
+
+/* Generic library-driven exercise page: a plain numbered list of steps */
+.ex-steplist { padding-left: 1.5rem; margin: 1rem 0; }
+.ex-steplist li { margin: 0 0 0.75rem; padding-left: 0.25rem; }
