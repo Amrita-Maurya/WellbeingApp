@@ -14,17 +14,22 @@
 
   <header class="site-header">
     <div class="bar">
-      <a class="brand" href="{% url 'home' %}">Wellbeing</a>
+      <a class="brand" href="{% url 'home' %}">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15" fill="#e5efeb"/><path d="M9 22c0-7 4.5-12 14-12 0 8-4.500 12-11.500 12" fill="none" stroke="#3f6f68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 22c2-3.500 4.500-6 8-8" fill="none" stroke="#3f6f68" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Wellbeing</span>
+      </a>
       {# Always visible, on every page. Do not remove or hide. #}
-      <a class="help-link" href="{% url 'safety:crisis' %}">Need help now?</a>
+      <a class="help-link" href="{% url 'safety:crisis' %}">{% include "partials/icon.html" with name="heart" %}<span>Need help now?</span></a>
       <nav class="site-nav" aria-label="Main">
         <ul>
           {% if user.is_authenticated %}
-            <li><a href="{% url 'home' %}">Today</a></li>
-            <li><a href="{% url 'tracking:check_in' %}">Check in</a></li>
-            <li><a href="{% url 'tracking:dashboard' %}">Trends</a></li>
-            {% if user.is_staff %}<li><a href="{% url 'research:dashboard' %}">Research</a></li>{% endif %}
-            {# Add new feature links here, one <li> each. #}
+            <li><a href="{% url 'home' %}"{% if request.resolver_match.view_name == 'home' %} aria-current="page"{% endif %}>Today</a></li>
+            <li><a href="{% url 'tracking:check_in' %}"{% if request.resolver_match.view_name == 'tracking:check_in' %} aria-current="page"{% endif %}>Check in</a></li>
+            <li><a href="{% url 'exercises:index' %}"{% if request.resolver_match.namespace == 'exercises' %} aria-current="page"{% endif %}>Exercises</a></li>
+            <li><a href="{% url 'tracking:dashboard' %}"{% if request.resolver_match.view_name == 'tracking:dashboard' %} aria-current="page"{% endif %}>Progress</a></li>
+            {# Assessments: add a link here once assessments/urls.py has routes. #}
+            <li><a href="{% url 'accounts:data' %}"{% if request.resolver_match.view_name == 'accounts:data' %} aria-current="page"{% endif %}>Your data</a></li>
+            {% if user.is_staff %}<li><a href="{% url 'research:dashboard' %}"{% if request.resolver_match.namespace == 'research' %} aria-current="page"{% endif %}>Research</a></li>{% endif %}
             <li>
               <form method="post" action="{% url 'accounts:logout' %}">
                 {% csrf_token %}
@@ -46,7 +51,7 @@
     </ul>
   {% endif %}
 
-  <main id="main">
+  <main id="main" class="{% block main_class %}{% endblock %}">
     {% block content %}{% endblock %}
   </main>
 

@@ -7,6 +7,7 @@
 
   var steps = Array.prototype.slice.call(root.querySelectorAll('[data-step]'));
   var progress = root.querySelector('[data-progress]');
+  var bar = root.querySelector('[data-bar]');
   var previous = root.querySelector('[data-prev]');
   var next = root.querySelector('[data-next]');
   var finishedField = root.querySelector('input[name="finished"]');
@@ -15,6 +16,7 @@
   function render(moveFocus) {
     steps.forEach(function (step, index) { step.hidden = (index !== current); });
     progress.textContent = 'Step ' + (current + 1) + ' of ' + steps.length;
+    if (bar) { bar.style.width = (((current + 1) / steps.length) * 100) + '%'; }
     previous.disabled = (current === 0);
     next.textContent = (current === steps.length - 1) ? 'Finish' : 'Next';
     if (moveFocus) {

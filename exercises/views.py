@@ -256,6 +256,23 @@ def exercise_detail(request, slug):
 
 
 @login_required
+@require_http_methods(["GET"])
+def index(request):
+    """Exercise library: every exercise in library.json as a card (title, purpose, duration)."""
+    from .templatetags.exercise_tags import library_cards, recommended_slugs
+
+    cards = library_cards()
+    suggested = recommended_slugs(request.user)   # the recommender's own output, never recalculated here
+    for card in cards:
+        card["suggested"] = card["slug"] in suggested
+
+    return render(request, "exercises/index.html", {
+        "base_template": _base_template_name(),
+        "exercises": cards,
+    })
+
+
+@login_required
 def done(request):
     """Short thank-you page shown after an exercise is saved."""
     return render(request, "exercises/done.html", {"base_template": _base_template_name()})

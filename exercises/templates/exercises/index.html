@@ -1,0 +1,22 @@
+{% extends base_template %}
+{% load static %}
+{% block title %}Exercises · Wellbeing{% endblock %}
+{% block main_class %}wide{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'exercises/cards.css' %}">
+<div class="page-head">
+  <span class="eyebrow">Exercises</span>
+  <h1>Take a few quiet minutes</h1>
+  <p class="lead">Short self-help activities many people find helpful. Choose whichever appeals to you, and stop whenever you like.</p>
+</div>
+{% if exercises %}
+  <ul class="grid">
+    {% for ex in exercises %}
+      {% include "exercises/_card.html" with slug=ex.slug title=ex.title purpose=ex.purpose minutes=ex.duration_minutes suggested=ex.suggested %}
+    {% endfor %}
+  </ul>
+{% else %}
+  <div class="panel"><p>The exercises can't be shown right now. Please try again later.</p></div>
+{% endif %}
+<p class="small">These are self-help activities. They do not replace professional help. If you need support right now, use the "Need help now?" link at the top of the page.</p>
+{% endblock %}

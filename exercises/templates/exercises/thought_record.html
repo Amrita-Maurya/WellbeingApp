@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="{% static 'exercises/exercises.css' %}">
 
 <div class="ex" data-exercise="thought-record">
-<p class="ex-leave"><a href="/">Leave this exercise</a> <span class="ex-small">Nothing is saved unless you press Finish at the end.</span></p>
+<p class="ex-leave"><a href="{% url 'exercises:index' %}">Leave this exercise</a> <span class="ex-small">Nothing is saved unless you press Finish at the end.</span></p>
 
 <form method="post" data-exercise-form>
   {% csrf_token %}

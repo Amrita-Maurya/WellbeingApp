@@ -1,22 +1,72 @@
 {% extends "base.html" %}
+{% load static exercise_tags home_tags %}
+{% block main_class %}wide{% endblock %}
 {% block content %}
 {% if user.is_authenticated %}
-  <h1>Today</h1>
-  <p class="lead">Welcome back, {{ user.username }}.</p>
-  <div class="panel">
-    <p>Your daily check-in takes under a minute.</p>
-    <div class="btn-row">
-      <a class="btn" href="{% url 'tracking:check_in' %}">Check in</a>
-      <a class="btn secondary" href="{% url 'tracking:dashboard' %}">See your trends</a>
+  {% home_summary as today %}
+  {% now "G" as hour_now %}
+  <section class="hero" aria-labelledby="today-heading">
+    <span class="eyebrow">Today</span>
+    <h1 id="today-heading">{% if hour_now|add:0 < 12 %}Good morning{% elif hour_now|add:0 < 18 %}Good afternoon{% else %}Good evening{% endif %}, {{ user.username }}</h1>
+    <p class="lead">Welcome back. Take things at your own pace.</p>
+  </section>
+
+  <section class="card status-card" aria-labelledby="checkin-heading">
+    <div class="status-text">
+      <h2 id="checkin-heading">{% if today.checked_in_today %}You've checked in today{% else %}How are you today?{% endif %}</h2>
+      <p>{% if today.checked_in_today %}Thank you for taking a moment for yourself. You can update it any time.{% else %}A check-in takes under a minute, and it helps you notice patterns over time.{% endif %}</p>
     </div>
-  </div>
+    <div class="btn-row">
+      {% if today.checked_in_today %}
+        <a class="btn secondary" href="{% url 'tracking:check_in' %}">Update check-in</a>
+      {% else %}
+        <a class="btn" href="{% url 'tracking:check_in' %}">Check in</a>
+      {% endif %}
+    </div>
+  </section>
+
+  <section aria-labelledby="quick-heading">
+    <div class="section-title"><h2 id="quick-heading">Quick actions</h2></div>
+    <ul class="tiles">
+      <li><a class="tile" href="{% url 'tracking:check_in' %}"><span class="icon-bubble">{% include "partials/icon.html" with name="check" %}</span><span>Check in<span class="tile-sub">How are you today?</span></span></a></li>
+      <li><a class="tile" href="{% url 'exercises:index' %}"><span class="icon-bubble">{% include "partials/icon.html" with name="grid" %}</span><span>Exercises<span class="tile-sub">Browse the library</span></span></a></li>
+      <li><a class="tile" href="{% url 'tracking:dashboard' %}"><span class="icon-bubble accent">{% include "partials/icon.html" with name="chart" %}</span><span>Progress<span class="tile-sub">See how things change</span></span></a></li>
+    </ul>
+  </section>
+
+  {% exercise_home_sections %}
+
+  {% if today.recent_sessions or today.last_checkin %}
+  <section aria-labelledby="activity-heading">
+    <div class="section-title"><h2 id="activity-heading">Recent activity</h2></div>
+    <div class="card">
+      <ul class="activity">
+        {% if today.last_checkin %}<li><span>Last check-in</span><span class="muted">{{ today.last_checkin|date:"j M" }}</span></li>{% endif %}
+        {% for s in today.recent_sessions %}<li><span>{{ s.title }}</span><span class="muted">{{ s.when|date:"j M" }}</span></li>{% endfor %}
+      </ul>
+    </div>
+  </section>
+  {% endif %}
+
+  <aside class="reminder" aria-label="A gentle reminder">
+    <span class="icon-bubble accent">{% include "partials/icon.html" with name="heart" %}</span>
+    <p>Small steps count, and it's fine to have a hard day. If things feel heavy, support is always one tap away: <a href="{% url 'safety:crisis' %}">Need help now?</a></p>
+  </aside>
 {% else %}
-  <h1>A quiet place to check in with yourself</h1>
-  <p class="lead">Note how you're feeling each day, try short exercises that many people find helpful, and look back over time at what you notice.</p>
-  <div class="btn-row">
-    <a class="btn" href="{% url 'accounts:register' %}">Create account</a>
-    <a class="btn secondary" href="{% url 'accounts:login' %}">Log in</a>
-  </div>
-  <p class="small">Wellbeing is a self-help tool for adults aged 18 and over. It isn't therapy or medical advice, it can't diagnose anything, and it isn't an emergency service. If you need support right now, use the "Need help now?" link at the top of any page.</p>
+  <section class="hero" aria-labelledby="welcome-heading">
+    <span class="eyebrow">Self-help for everyday stress</span>
+    <h1 id="welcome-heading">A quiet place to check in with yourself</h1>
+    <p class="lead">Note how you're feeling each day, try short exercises that many people find helpful, and look back over time at what you notice.</p>
+    <div class="btn-row">
+      <a class="btn" href="{% url 'accounts:register' %}">Create account</a>
+      <a class="btn secondary" href="{% url 'accounts:login' %}">Log in</a>
+    </div>
+  </section>
+  <ul class="tiles">
+    <li class="tile"><span class="icon-bubble">{% include "partials/icon.html" with name="check" %}</span><span>Daily check-ins<span class="tile-sub">Mood, energy, stress and sleep</span></span></li>
+    <li class="tile"><span class="icon-bubble">{% include "partials/icon.html" with name="paced-breathing" %}</span><span>Short exercises<span class="tile-sub">Breathing, grounding and more</span></span></li>
+    <li class="tile"><span class="icon-bubble accent">{% include "partials/icon.html" with name="chart" %}</span><span>Your own progress<span class="tile-sub">Private to you</span></span></li>
+  </ul>
+  <p class="small" style="margin-top:1.5rem">Wellbeing is a self-help tool for adults aged 18 and over. It isn't therapy or medical advice, it can't diagnose anything, and it isn't an emergency service. If you need support right now, use the "Need help now?" link at the top of any page.</p>
 {% endif %}
 {% endblock %}

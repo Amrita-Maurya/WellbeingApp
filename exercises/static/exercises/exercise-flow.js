@@ -13,11 +13,42 @@
     sections[el.getAttribute('data-section')] = el;
   });
 
+  /* A small "where am I" indicator (Start / Practice / Reflect). Built here, so without
+     JavaScript nothing changes: every section stays visible. */
+  var stageNames = Object.keys(sections);
+  var stageLabels = { before: 'Start', exercise: 'Practice', after: 'Reflect' };
+  var stages = null;
+  if (stageNames.length > 1) {
+    stages = document.createElement('ol');
+    stages.className = 'ex-stages';
+    stages.setAttribute('aria-label', 'Progress through this exercise');
+    stageNames.forEach(function (key) {
+      var item = document.createElement('li');
+      item.textContent = stageLabels[key] || key;
+      item.setAttribute('data-stage', key);
+      stages.appendChild(item);
+    });
+    form.insertBefore(stages, form.firstChild);
+  }
+
+  function updateStages(name) {
+    if (!stages) { return; }
+    var reached = false;
+    Array.prototype.forEach.call(stages.children, function (item) {
+      var key = item.getAttribute('data-stage');
+      item.classList.toggle('is-current', key === name);
+      item.classList.toggle('is-done', !reached && key !== name);
+      if (key === name) { reached = true; item.setAttribute('aria-current', 'step'); }
+      else { item.removeAttribute('aria-current'); }
+    });
+  }
+
   /* Show one section, hide the others, and move focus to its heading. */
   function show(name, moveFocus) {
     Object.keys(sections).forEach(function (key) {
       sections[key].hidden = (key !== name);
     });
+    updateStages(name);
     var heading = sections[name] && sections[name].querySelector('h1, h2');
     if (heading && moveFocus !== false) {
       heading.setAttribute('tabindex', '-1');

@@ -14,6 +14,7 @@ def _stub(request):
 
 urlpatterns = [
     path("exercises/", include("exercises.urls")),
+    path("", _stub, name="home"),
     path("login/", _stub, name="login"),
     path("crisis/", include(([path("", _stub, name="crisis")], "safety"))),
 ]

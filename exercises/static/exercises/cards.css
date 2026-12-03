@@ -1,0 +1,12 @@
+/* Exercise cards (Today page and Exercises page). Colours, radii and shadows come from static/css/app.css. */
+.exc-card {
+  display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.25rem;
+}
+.exc-card:hover { border-color: var(--primary); }
+.exc-card.is-suggested { border-color: #cfd6ee; }
+.exc-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.9rem; }
+.exc-title { margin: 0 0 0.4rem; }
+.exc-text { margin: 0 0 1rem; color: var(--muted); }
+.exc-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; }
+.exc-foot .badge .icon { width: 0.95rem; height: 0.95rem; }

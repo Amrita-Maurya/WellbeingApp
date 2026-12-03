@@ -1,0 +1,13 @@
+{# One exercise card. Pass: slug, title. Optional: reason (suggestion text), purpose, minutes, suggested (True shows the label). #}
+<li class="exc-card{% if suggested %} is-suggested{% endif %}">
+  <div class="exc-top">
+    <span class="icon-bubble{% if suggested %} accent{% endif %}">{% include "partials/icon.html" with name=slug %}</span>
+    {% if suggested %}<span class="badge suggested">Suggested for you</span>{% endif %}
+  </div>
+  <h3 class="exc-title">{{ title }}</h3>
+  {% if reason %}<p class="exc-text">{{ reason }}</p>{% elif purpose %}<p class="exc-text">{{ purpose }}</p>{% endif %}
+  <div class="exc-foot">
+    {% if minutes %}<span class="badge time">{% include "partials/icon.html" with name="clock" %}About {{ minutes }} min</span>{% endif %}
+    <a class="btn small-btn exc-start" href="{% url 'exercises:detail' slug %}" aria-label="Start exercise: {{ title }}">Start exercise</a>
+  </div>
+</li>

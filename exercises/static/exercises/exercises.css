@@ -1,78 +1,114 @@
-/* Styles for the exercise pages. Self-contained: does not depend on the site CSS. */
+/* Exercise screens: calm, uncluttered, one thing at a time.
+   Uses the site design tokens from static/css/app.css (fallbacks keep it readable on its own).
+   JavaScript hooks (data-*, .ex-js, .ex-needs-js, .ex-reduce-motion, .ex-circle) are unchanged. */
 
-.ex { max-width: 40rem; margin: 0 auto; padding: 1rem; color: #1b2a2a; font-size: 1.05rem; line-height: 1.55; }
+.ex {
+  --ex-ink: var(--ink, #24313a); --ex-muted: var(--muted, #566871); --ex-primary: var(--primary, #3f6f68);
+  --ex-tint: var(--tint, #e5efeb); --ex-line: var(--line, #e0e4de); --ex-focus: var(--focus, #1b5fd1);
+  max-width: 40rem; margin: 0 auto; padding: 1.6rem 1.5rem 1.8rem; color: var(--ex-ink);
+  background: var(--card, #fff); border: 1px solid var(--ex-line); border-radius: var(--radius, 16px);
+  box-shadow: var(--shadow, none); font-size: 1.05rem; line-height: 1.6;
+}
+/* A quieter surface for the evening exercise */
+.ex[data-exercise="sleep-wind-down"] { background: #f0f1f7; border-color: #dcdeeb; }
+.ex[data-exercise="sleep-wind-down"] .ex-note { background: #e6e8f3; border-left-color: #6a76a8; }
 .ex [hidden] { display: none !important; }
-.ex h1 { font-size: 1.6rem; margin: 0 0 0.5rem; }
-.ex h2 { font-size: 1.3rem; margin: 0 0 0.5rem; }
+.ex h1 { font-size: 1.7rem; margin: 0 0 0.6rem; }
+.ex h2 { font-size: 1.35rem; margin: 0 0 0.6rem; }
 .ex h1:focus, .ex h2:focus { outline: none; }
-.ex-subhead { font-weight: 600; margin: 1rem 0 0.25rem; }
-.ex-small { font-size: 0.9rem; color: #3d4f4f; }
+.ex-subhead { font-weight: 650; margin: 1.25rem 0 0.25rem; }
+.ex-small { font-size: 0.92rem; color: var(--ex-muted); }
+.ex ol { padding-left: 1.4rem; }
+.ex ol li { margin-bottom: 0.4rem; }
 
-.ex-note { background: #f1f6f5; border-left: 4px solid #4a7f79; padding: 0.6rem 0.8rem; border-radius: 4px; }
+.ex-note { background: var(--ex-tint); border-left: 4px solid var(--ex-primary); padding: 0.7rem 0.95rem; border-radius: 0 var(--radius-sm, 10px) var(--radius-sm, 10px) 0; }
 
-.ex fieldset { border: 0; padding: 0; margin: 1rem 0; }
-.ex legend { font-weight: 600; padding: 0; margin-bottom: 0.4rem; }
-.ex-inline { display: inline-flex; align-items: center; gap: 0.4rem; margin-right: 1rem; min-height: 2.75rem; }
-.ex-inline input { width: 1.25rem; height: 1.25rem; }
+/* "Where am I" indicator, added by exercise-flow.js */
+.ex-stages { list-style: none; display: flex; gap: 0.4rem; margin: 0 0 1.4rem; padding: 0; font-size: 0.88rem; font-weight: 600; color: var(--ex-muted); }
+.ex-stages li { flex: 1 1 0; margin: 0; padding-top: 0.5rem; border-top: 4px solid var(--ex-line); }
+.ex-stages li.is-done { border-top-color: var(--ex-primary); }
+.ex-stages li.is-current { border-top-color: var(--ex-primary); color: var(--ex-ink); }
+
+.ex fieldset { border: 0; padding: 0; margin: 1.1rem 0; min-width: 0; }
+.ex legend { font-weight: 650; padding: 0; margin-bottom: 0.45rem; }
+.ex-inline { display: inline-flex; align-items: center; gap: 0.45rem; margin-right: 1rem; min-height: 2.75rem; font-weight: 500; }
+.ex-inline input { width: 1.25rem; height: 1.25rem; accent-color: var(--ex-primary); }
 
 /* 1-to-5 scale: real radio buttons stretched over a round label, so keyboard and screen readers work */
 .ex-scale-options { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .ex-scale-option { position: relative; display: inline-block; }
 .ex-scale-option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .ex-scale-num { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem;
-  border: 2px solid #4a7f79; border-radius: 50%; background: #ffffff; color: #1b2a2a; font-weight: 600; }
-.ex-scale-option input:checked + .ex-scale-num { background: #1f6f68; border-color: #1f6f68; color: #ffffff; }
-.ex-scale-option input:focus-visible + .ex-scale-num { outline: 3px solid #0b57d0; outline-offset: 2px; }
-.ex-scale-ends { display: flex; justify-content: space-between; max-width: 18rem; margin: 0.4rem 0 0; font-size: 0.9rem; color: #3d4f4f; }
+  border: 2px solid #9db7b1; border-radius: 50%; background: #fff; color: var(--ex-ink); font-weight: 650; }
+.ex-scale-option:hover .ex-scale-num { border-color: var(--ex-primary); background: var(--ex-tint); }
+.ex-scale-option input:checked + .ex-scale-num { background: var(--ex-primary); border-color: var(--ex-primary); color: #fff; }
+.ex-scale-option input:focus-visible + .ex-scale-num { outline: 3px solid var(--ex-focus); outline-offset: 2px; }
+.ex-scale-ends { display: flex; justify-content: space-between; max-width: 18rem; margin: 0.45rem 0 0; font-size: 0.9rem; color: var(--ex-muted); }
 
-/* Buttons */
-.ex-btn { min-height: 3rem; padding: 0.5rem 1.25rem; margin: 0.25rem 0.5rem 0.25rem 0; font-size: 1rem; font-weight: 600;
-  border: 2px solid #1f6f68; border-radius: 0.5rem; background: #1f6f68; color: #ffffff; cursor: pointer; }
-.ex-btn-quiet { background: #ffffff; color: #1f6f68; }
-.ex-btn:hover { filter: brightness(0.95); }
-.ex-btn:focus-visible, .ex-inline input:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+/* Buttons (the primary action is solid, everything else is quiet) */
+.ex-btn { min-height: 3rem; padding: 0.5rem 1.4rem; margin: 0.25rem 0.5rem 0.25rem 0; font: inherit; font-size: 1rem; font-weight: 650;
+  border: 1.5px solid var(--ex-primary); border-radius: 12px; background: var(--ex-primary); color: #fff; cursor: pointer; }
+.ex-btn:hover { background: var(--primary-dark, #2f5a54); border-color: var(--primary-dark, #2f5a54); }
+.ex-btn-quiet { background: #fff; color: var(--primary-dark, #2f5a54); border-color: var(--tint-strong, #d3e5de); }
+.ex-btn-quiet:hover { background: var(--ex-tint); border-color: var(--ex-primary); color: var(--primary-dark, #2f5a54); }
+.ex-btn:focus-visible, .ex-inline input:focus-visible { outline: 3px solid var(--ex-focus); outline-offset: 2px; }
 .ex-btn:disabled { opacity: 0.5; cursor: default; }
 
 /* Buttons that only work with JavaScript stay hidden without it */
 .ex-needs-js { display: none; }
 .ex-js .ex-needs-js { display: inline-block; }
 .ex-js p.ex-progress.ex-needs-js { display: block; }
+.ex-js div.ex-bar.ex-needs-js { display: block; }
 
-/* Breathing guide */
+/* Breathing guide: a still, soft circle that grows and shrinks slowly */
 .ex-stage { text-align: center; }
-.ex-circle-wrap { position: relative; width: min(70vw, 16rem); aspect-ratio: 1; margin: 1.5rem auto 0.5rem; }
-.ex-circle { position: absolute; inset: 0; border-radius: 50%; background: #cfe8e4; border: 3px solid #4a7f79;
-  transform: scale(0.6); transition-property: transform; transition-timing-function: ease-in-out; transition-duration: 0s; }
+.ex-circle-wrap { position: relative; width: min(72vw, 17rem); aspect-ratio: 1; margin: 1.5rem auto 0.5rem; }
+.ex-circle { position: absolute; inset: 0; border-radius: 50%; background: var(--tint-strong, #d3e5de); border: 3px solid var(--ex-primary);
+  box-shadow: 0 0 0 10px var(--ex-tint); transform: scale(0.6); transition-property: transform; transition-timing-function: ease-in-out; transition-duration: 0s; }
 .ex-cue-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0.5rem; }
-.ex-cue { margin: 0; font-size: 1.3rem; font-weight: 600; color: #12332f; }
-.ex-count { margin: 0; min-height: 2.5rem; font-size: 2rem; color: #12332f; }
-.ex-remaining { margin: 0; font-size: 0.9rem; color: #3d4f4f; min-height: 1.4rem; }
+.ex-cue { margin: 0; font-size: 1.3rem; font-weight: 650; color: var(--ex-ink); }
+.ex-count { margin: 0; min-height: 2.5rem; font-size: 2rem; color: var(--ex-ink); }
+.ex-remaining { margin: 0; font-size: 0.95rem; color: var(--ex-muted); min-height: 1.4rem; }
 
 /* Text-only mode: no moving circle, just a still ring with words and numbers */
 .ex-reduce-motion .ex-circle { display: none; }
-.ex-reduce-motion .ex-circle-wrap { border: 3px solid #4a7f79; border-radius: 50%; }
+.ex-reduce-motion .ex-circle-wrap { border: 3px solid var(--ex-primary); border-radius: 50%; }
 @media (prefers-reduced-motion: reduce) {
   .ex-circle { transition: none !important; }
 }
 
-/* Grounding steps: one at a time with JavaScript, a plain numbered list without it */
+/* Grounding: one step at a time with a progress bar; a plain numbered list without JavaScript */
 .ex-js .ex-steps { list-style: none; padding: 0; margin: 1rem 0; }
-.ex-js .ex-steps li { font-size: 1.4rem; line-height: 1.4; padding: 1rem; background: #f1f6f5; border-radius: 0.5rem; }
-.ex-progress { font-weight: 600; margin: 1rem 0 0; }
+.ex-js .ex-steps li { font-size: 1.4rem; line-height: 1.45; padding: 1.25rem; background: var(--ex-tint); border-radius: var(--radius, 16px); margin: 0; }
+.ex-progress { font-weight: 650; margin: 1rem 0 0.4rem; }
+.ex-bar { height: 0.5rem; background: var(--ex-line); border-radius: 999px; overflow: hidden; margin: 0 0 0.6rem; }
+.ex-bar span { display: block; height: 100%; width: 0; background: var(--ex-primary); border-radius: 999px; }
+@media (prefers-reduced-motion: no-preference) {
+  .ex-bar span { transition: width 0.3s ease; }
+}
 
 /* Thought record and behavioural activation (free-text exercises) */
 .ex-leave { margin: 0 0 1rem; }
-.ex-leave a { color: #1f6f68; font-weight: 600; }
-.ex-leave a:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
-.ex-prompt { display: block; font-weight: 600; margin: 1rem 0 0.4rem; }
-.ex-field-label { display: block; margin: 0.5rem 0 0.25rem; }
-.ex textarea, .ex input[type="text"] { width: 100%; box-sizing: border-box; font: inherit; color: #1b2a2a;
-  padding: 0.6rem; border: 2px solid #4a7f79; border-radius: 0.5rem; background: #ffffff; }
-.ex textarea:focus-visible, .ex input[type="text"]:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+.ex-leave a { color: var(--primary-dark, #2f5a54); font-weight: 650; }
+.ex-leave a:focus-visible { outline: 3px solid var(--ex-focus); outline-offset: 2px; }
+.ex-prompt { display: block; font-weight: 650; margin: 1.1rem 0 0.4rem; }
+.ex-field-label { display: block; margin: 0.5rem 0 0.25rem; font-weight: 600; }
+.ex textarea, .ex input[type="text"] { width: 100%; box-sizing: border-box; font: inherit; color: var(--ex-ink);
+  padding: 0.7rem 0.8rem; border: 1.5px solid #b8c4c1; border-radius: var(--radius-sm, 10px); background: #fff; }
+.ex textarea:hover, .ex input[type="text"]:hover { border-color: var(--ex-primary); }
+.ex textarea:focus-visible, .ex input[type="text"]:focus-visible { outline: 3px solid var(--ex-focus); outline-offset: 2px; }
 .ex-block { display: flex; margin-right: 0; }
 .ex-intensity .ex-scale-num { width: 2.6rem; height: 2.6rem; }
 .ex-intensity .ex-scale-ends { max-width: 24rem; }
 
-/* Generic library-driven exercise page: a plain numbered list of steps */
+/* Generic library-driven exercise page (three good things, sleep wind-down): a calm numbered list */
 .ex-steplist { padding-left: 1.5rem; margin: 1rem 0; }
-.ex-steplist li { margin: 0 0 0.75rem; padding-left: 0.25rem; }
+.ex-steplist li { margin: 0 0 0.9rem; padding-left: 0.25rem; font-size: 1.1rem; }
+
+/* Thank-you and "not available" pages */
+.ex-message { max-width: 40rem; margin: 0 auto; }
+
+@media (max-width: 36rem) {
+  .ex { padding: 1.2rem 1rem 1.4rem; border-radius: 14px; }
+  .ex-btn { width: 100%; margin-right: 0; }
+}

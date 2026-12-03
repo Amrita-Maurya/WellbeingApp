@@ -24,9 +24,31 @@ Baseline: Amrita's code (rebuilt from her MD file) + Harshita's `safety_b1.zip` 
 - Safety adapter signatures match services.check_text(text).is_crisis and handle_crisis(request, trigger_type). Fail-closed behaviour unchanged.
 
 ## Open items
-- No exercise index page or nav link exists (not part of the agreed scope); users reach exercises by /exercises/<slug>/.
-- Dashboard "Suggested for you" cards show title and reason only (tracking files are Person A's).
+- Dashboard "Suggested for you" cards (Trends page) still show title and reason only, with no link (tracking files are Person A's).
 - exercises/_temp_base.html and the fallback in views.py are still present (harmless; tests cover them).
 - Vendored static files (static/js/htmx.min.js, Chart.js bundle) were not in the MD export; copy them from the real repo.
 - Harshita's assessments app and any B2 work were not provided.
 - Helpline numbers in safety/templates/safety/crisis.html are marked unverified by Harshita.
+
+## UI update: exercise discovery
+- templates/base.html: one `<li>` added (Exercises, `{% url 'exercises:index' %}`) between Check in and Trends.
+- templates/home.html: `{% load exercise_tags %}` + `{% exercise_home_sections %}` for signed-in users (welcome, check-in and trends buttons unchanged). accounts/views.py is untouched.
+- NEW exercises:index at /exercises/ (login required, GET only): library page listing all six exercises.
+- NEW exercises/templatetags/exercise_tags.py: calls services.recommend(user) (max 2 shown, no new rules) and services.list_exercises(); passes only slug, title, purpose, duration to templates (no evidence notes).
+- NEW templates: exercises/index.html, _card.html, _home_sections.html; NEW static exercises/cards.css (uses app.css colours, visible focus from app.css, reduced-motion respected).
+- States: recommendations shown; no check-in ever -> prompt to check in; otherwise a friendly "no suggestions" note; exercise library always listed; recommender or library errors never break the page.
+- NEW tests: exercises/tests/test_discovery.py (not run: Django/pytest unavailable in the build environment).
+
+## UI redesign (design system, dashboard, exercise screens)
+Design system: static/css/app.css (sage/teal on warm off-white, white cards with soft borders and shadows, rounded buttons,
+one accent used sparingly, visible focus, reduced-motion respected). Old CSS variable names are kept.
+- base.html: new header (brand mark, nav pills, always-visible "Need help now?" pill), scrollable mobile nav (no JS),
+  aria-current on the active link, `main_class` block. Nav: Today, Check in, Exercises, Progress, Your data, (Research for staff), Log out.
+  No Assessments link: assessments/urls.py has no routes yet (placeholder comment left in the nav).
+- home.html: dashboard (greeting, today's check-in status, quick actions, Recommended for you, recent activity, gentle reminder).
+- exercises: library page with icons, duration, "Suggested for you" label only on the recommender's own suggestions;
+  restyled exercise screens; Start/Practice/Reflect stage indicator (exercise-flow.js); grounding progress bar (grounding.js).
+- Crisis page (safety/templates/safety/crisis.html, Harshita's placeholder): restyled, large Call 112 and helpline numbers; text and numbers unchanged.
+  Removed its nested <main>. Harshita still needs to verify the helpline numbers.
+- tracking dashboard: heading/title text "Your trends" -> "Your progress" to match the nav (text only).
+- Not changed: models, migrations, views logic, recommender rules, safety flow, research/accounts Python.

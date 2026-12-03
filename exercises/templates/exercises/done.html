@@ -1,10 +1,12 @@
 {% extends base_template %}
+{% load static %}
 {% block title %}Well done{% endblock %}
 {% block content %}
-<div style="max-width: 40rem; margin: 0 auto; padding: 1rem;">
+<link rel="stylesheet" href="{% static 'exercises/exercises.css' %}">
+<div class="card ex-message">
   <h1>Thank you for taking this time</h1>
   <p>Your answers have been saved. Even a few quiet minutes for yourself count.</p>
-  <p><a href="/">Back to today</a></p>
+  <div class="btn-row"><a class="btn" href="{% url 'home' %}">Back to today</a><a class="btn secondary" href="{% url 'exercises:index' %}">More exercises</a></div>
   <p>These exercises are self-help activities. They do not replace professional help. If you need support right now, please use the "Need help now?" link.</p>
 </div>
 {% endblock %}

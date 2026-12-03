@@ -1,0 +1,27 @@
+{% load static %}{% if show %}
+<link rel="stylesheet" href="{% static 'exercises/cards.css' %}">
+
+<section aria-labelledby="exc-recommended-heading">
+  <div class="section-title">
+    <h2 id="exc-recommended-heading">Recommended for you</h2>
+    <a href="{% url 'exercises:index' %}">Browse all exercises</a>
+  </div>
+  {% if recommendations %}
+    <ul class="grid">
+      {% for item in recommendations %}
+        {% include "exercises/_card.html" with slug=item.slug title=item.title reason=item.reason minutes=item.duration_minutes %}
+      {% endfor %}
+    </ul>
+  {% elif not has_checkin %}
+    <div class="panel soft">
+      <p>Complete a check-in and we'll suggest exercises that fit how you're doing. You can also explore every exercise in the library any time.</p>
+      <a class="btn secondary" href="{% url 'tracking:check_in' %}">Do a check-in</a>
+    </div>
+  {% else %}
+    <div class="panel soft">
+      <p>There are no suggestions for you right now. You can still explore all the exercises whenever you like.</p>
+      <a class="btn secondary" href="{% url 'exercises:index' %}">Explore exercises</a>
+    </div>
+  {% endif %}
+</section>
+{% endif %}

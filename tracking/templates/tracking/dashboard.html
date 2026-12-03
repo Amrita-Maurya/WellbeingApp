@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}Your trends{% endblock %}
+{% block title %}Your progress{% endblock %}
 {% block extra_head %}<script src="{% static 'tracking/chart.umd.js' %}"></script>{% endblock %}
 {% block content %}
 <section class="card">
-  <h1>Your trends</h1>
+  <h1>Your progress</h1>
   <p>{{ summary }}</p>
   <p><strong>{{ streak }}</strong> day{{ streak|pluralize }} in a row.
     <a href="{% url 'tracking:check_in' %}">{% if checked_in_today %}Edit today's check-in{% else %}Check in now{% endif %}</a></p>

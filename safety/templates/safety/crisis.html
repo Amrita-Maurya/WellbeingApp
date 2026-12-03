@@ -1,15 +1,26 @@
 {% extends "base.html" %}
+{% block title %}Support right now · Wellbeing{% endblock %}
 {% block content %}
-<main>
+<div class="crisis">
   <h1>You are not alone</h1>
-  <p>It sounds like you may be going through something very painful. Reaching out matters.</p>
-  <p><strong>If you are in immediate danger, call 112 now.</strong></p>
-  <ul>
-    <li>Tele-MANAS: <a href="tel:14416">14416</a></li>
-    <li>KIRAN: <a href="tel:18005990019">1800-599-0019</a></li>
-  </ul>
+  <p class="lead">It sounds like you may be going through something very painful. Reaching out matters.</p>
+
+  <section class="crisis-urgent" aria-labelledby="crisis-urgent-heading">
+    <h2 id="crisis-urgent-heading">If you are in immediate danger</h2>
+    <p><strong>Call 112 now.</strong></p>
+    <a class="btn crisis-call" href="tel:112">Call 112</a>
+  </section>
+
+  <section aria-labelledby="crisis-lines-heading">
+    <h2 id="crisis-lines-heading">Talk to someone now</h2>
+    <ul class="crisis-lines">
+      <li><span class="crisis-name">Tele-MANAS</span><a class="crisis-number" href="tel:14416">14416</a></li>
+      <li><span class="crisis-name">KIRAN</span><a class="crisis-number" href="tel:18005990019">1800-599-0019</a></li>
+    </ul>
+  </section>
+
   <p>Please also contact a trusted person or your university counsellor right now.</p>
-  <p><a href="/">I'm safe for now</a></p>
-  <p><small>PLACEHOLDER (B1): helpline numbers are unverified. Task B2 replaces this page.</small></p>
-</main>
+  <div class="btn-row"><a class="btn secondary" href="{% url 'home' %}">I'm safe for now</a></div>
+  <p class="small">PLACEHOLDER (B1): helpline numbers are unverified. Task B2 replaces this page.</p>
+</div>
 {% endblock %}
