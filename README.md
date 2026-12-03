@@ -35,3 +35,6 @@ Optional: `python manage.py createsuperuser` for /admin/.
 - Each app owns its `urls.py` (already mounted in `wellbeing/urls.py`; prefixes: `/tracking/`, `/assessments/`, `/exercises/`, `/research/`).
 - Extend `templates/base.html`; add nav links at the marked spot. Never remove the "Need help now?" link.
 - Pages a user must reach without consent are listed in `accounts/middleware.py` (`EXEMPT_VIEW_NAMES`).
+- Any view that takes an id (`<int:pk>`) must filter by the logged-in user, e.g. `get_object_or_404(Model, pk=pk, user=request.user)`. `accounts/tests/test_data_isolation.py` walks every URL with an id and fails if another user can open it.
+- "Download my data" (`accounts/export.py`) finds every model with a foreign key to the user automatically, so new models are exported and deleted with the account without extra code. Keep the user FK named in the usual way and `on_delete=CASCADE`.
+- No third-party scripts, fonts or analytics: the privacy page promises nothing is loaded from other servers. Put libraries in `static/` (HTMX and Chart.js already are).

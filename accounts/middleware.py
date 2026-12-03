@@ -11,6 +11,9 @@ EXEMPT_VIEW_NAMES = {
     "accounts:consent",
     "accounts:logout",
     "accounts:delete",
+    "accounts:data",
+    "accounts:download",
+    "accounts:privacy",
     "safety:crisis",
 }
 

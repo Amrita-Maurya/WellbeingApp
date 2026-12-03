@@ -3,6 +3,7 @@
 {% block content %}
 <h1>Delete your account</h1>
 <p>This permanently deletes your account and everything linked to it: check-ins, questionnaire results, exercise history and your consent record. It can't be undone.</p>
+<p>Want a copy first? <a href="{% url 'accounts:download' %}">Download my data</a> before you delete.</p>
 <form method="post">
   {% csrf_token %}
   <div class="btn-row">

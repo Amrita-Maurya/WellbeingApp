@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Privacy · Wellbeing{% endblock %}
+{% block content %}
+{# POLICY ITEMS TO CONFIRM WITH SUPERVISOR/ETHICS BEFORE REAL USERS: hosting location, backup retention, who may access the server/database, and how research aggregates are built. #}
+<h1>Privacy</h1>
+<p class="lead">Short version: your entries are yours. Nobody else sees them through this site, we don't show ads, and we never sell data.</p>
+
+<h2>What is stored</h2>
+<ul>
+  <li><strong>Your account:</strong> a username, a password (kept only as a scrambled hash, never as plain text), an optional email if you give one, and that you confirmed you are 18 or older. We don't ask for your real name.</li>
+  <li><strong>Your check-ins:</strong> mood, energy, stress, sleep hours, any tags you pick, and an optional note.</li>
+  <li><strong>Questionnaires:</strong> your answers and scores.</li>
+  <li><strong>Exercises:</strong> which ones you used and how helpful they were.</li>
+  <li><strong>Your consent:</strong> which version of the consent text you accepted, and whether you ticked the research box.</li>
+  <li><strong>Crisis moments:</strong> if something you type suggests you may be in crisis, we show you support options and record only that it happened and when. We never keep the words you wrote.</li>
+</ul>
+
+<h2>Where it is stored</h2>
+<p>In the database of the server that runs this site. The site sets only the cookies it needs to keep you signed in and to protect forms. It uses no analytics or advertising trackers, and it loads nothing from other companies' servers.</p>
+
+<h2>Who can see it</h2>
+<ul>
+  <li><strong>You.</strong> Other users can never see your entries, results or history.</li>
+  <li><strong>Researchers, only if you opted in.</strong> If you ticked the optional research box, researchers may see anonymised summaries combined across many people. They never see individual entries, notes or usernames. If you didn't tick it, your data is not used for research.</li>
+  <li>The people who run the server necessarily have technical access to the stored data. It is not shared with anyone else.</li>
+</ul>
+
+<h2>No ads, no selling</h2>
+<p>There are no ads on this site. Your data is not sold, rented or given to advertisers or data brokers.</p>
+
+<h2>Your copy and deleting your data</h2>
+<ul>
+  <li><strong>Download:</strong> "Your data" (in the footer) gives you a file with everything stored about you.</li>
+  <li><strong>Delete:</strong> "Delete my account" asks you to confirm, then permanently removes your account and everything linked to it: check-ins, questionnaire results, exercise history and consent records. You are signed out straight away and can't get it back.</li>
+  <li>Deleted records stop counting in any future research summaries. If the site keeps backups, a copy may remain in them until they expire.</li>
+</ul>
+
+<h2>This is a self-help tool</h2>
+<p>It isn't therapy or medical advice, and it isn't an emergency service. If you need support right now, use "Need help now?" at the top of any page.</p>
+{% endblock %}

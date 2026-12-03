@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Your data · Wellbeing{% endblock %}
+{% block content %}
+<h1>Your data</h1>
+<p>This data belongs to you. You can take a copy or delete it at any time.</p>
+
+<h2>Download a copy</h2>
+<p>You get one JSON file with your account details, check-ins, questionnaire results, exercise history and consent records. It contains only your own data and never your password.</p>
+<div class="btn-row"><a class="btn" href="{% url 'accounts:download' %}">Download my data</a></div>
+
+<h2>Delete your account</h2>
+<p>This permanently removes your account and everything linked to it. It can't be undone.</p>
+<div class="btn-row"><a class="btn secondary" href="{% url 'accounts:delete' %}">Delete my account…</a></div>
+
+<p class="small">See the <a href="{% url 'accounts:privacy' %}">privacy page</a> for what is stored and who can see it.</p>
+{% endblock %}
