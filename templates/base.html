@@ -27,7 +27,7 @@
             <li><a href="{% url 'tracking:check_in' %}"{% if request.resolver_match.view_name == 'tracking:check_in' %} aria-current="page"{% endif %}>Check in</a></li>
             <li><a href="{% url 'exercises:index' %}"{% if request.resolver_match.namespace == 'exercises' %} aria-current="page"{% endif %}>Exercises</a></li>
             <li><a href="{% url 'tracking:dashboard' %}"{% if request.resolver_match.view_name == 'tracking:dashboard' %} aria-current="page"{% endif %}>Progress</a></li>
-            {# Assessments: add a link here once assessments/urls.py has routes. #}
+            <li><a href="{% url 'assessments:index' %}"{% if request.resolver_match.namespace == 'assessments' %} aria-current="page"{% endif %}>Questionnaires</a></li>
             <li><a href="{% url 'accounts:data' %}"{% if request.resolver_match.view_name == 'accounts:data' %} aria-current="page"{% endif %}>Your data</a></li>
             {% if user.is_staff %}<li><a href="{% url 'research:dashboard' %}"{% if request.resolver_match.namespace == 'research' %} aria-current="page"{% endif %}>Research</a></li>{% endif %}
             <li>

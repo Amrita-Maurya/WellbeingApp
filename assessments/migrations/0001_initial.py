@@ -13,32 +13,24 @@ class Migration(migrations.Migration):
 
     operations = [
         migrations.CreateModel(
-            name="SafetyEvent",
+            name="Assessment",
             fields=[
                 ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
-                (
-                    "trigger_type",
-                    models.CharField(
-                        choices=[
-                            ("item9", "PHQ-9 item 9"),
-                            ("keyword", "Keyword in free text"),
-                            ("button", "Need help now button"),
-                        ],
-                        max_length=20,
-                    ),
-                ),
+                ("kind", models.CharField(choices=[("PHQ9", "PHQ-9"), ("GAD7", "GAD-7")], max_length=8)),
+                ("answers", models.JSONField(default=list)),
+                ("total", models.PositiveSmallIntegerField()),
+                ("band", models.CharField(max_length=20)),
+                ("item9", models.PositiveSmallIntegerField(blank=True, null=True)),
                 ("created_at", models.DateTimeField(auto_now_add=True)),
                 (
                     "user",
                     models.ForeignKey(
-                        blank=True,
-                        null=True,
                         on_delete=django.db.models.deletion.CASCADE,
-                        related_name="safety_events",
+                        related_name="assessments",
                         to=settings.AUTH_USER_MODEL,
                     ),
                 ),
             ],
-            options={"ordering": ["-created_at"]},
+            options={"ordering": ["-created_at", "-id"]},
         ),
     ]

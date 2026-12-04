@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Questionnaires · Wellbeing{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'assessments/assessments.css' %}">{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="eyebrow">Questionnaires</span>
+  <h1>Check in with yourself</h1>
+  <p class="lead">Two short questionnaires can help you notice how the last two weeks have felt. They are not a diagnosis and not a substitute for professional care.</p>
+</div>
+
+{% for c in cards %}
+<section class="card">
+  <h2 style="margin-top:0">{{ c.inst.name }}</h2>
+  {% if c.last %}
+    <p>Last taken {{ c.last.created_at|date:"j M Y" }}.
+    {% if c.retake_due %}It has been two weeks or more, so now would be a good time to retake it.
+    {% else %}A good time to retake it is around {{ c.next_date|date:"j M Y" }}.{% endif %}</p>
+  {% else %}
+    <p>You have not taken this one yet.</p>
+  {% endif %}
+  <div class="btn-row"><a class="btn" href="{% url 'assessments:take' c.inst.slug %}">{% if c.last %}Take it again{% else %}Start{% endif %}</a></div>
+</section>
+{% endfor %}
+
+<section class="card">
+  <h2 style="margin-top:0">Your history</h2>
+  {% if history %}
+  <ul class="qa-history">
+    {% for h in history %}
+      <li><span>{{ h.a.created_at|date:"j M Y" }}: {{ h.label }}, {{ h.band_label }}</span>
+          <a href="{% url 'assessments:result' h.a.pk %}">View</a></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+    <p>Nothing here yet.</p>
+  {% endif %}
+</section>
+{% endblock %}
