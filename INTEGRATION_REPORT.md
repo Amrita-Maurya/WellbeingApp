@@ -52,3 +52,15 @@ one accent used sparingly, visible focus, reduced-motion respected). Old CSS var
   Removed its nested <main>. Harshita still needs to verify the helpline numbers.
 - tracking dashboard: heading/title text "Your trends" -> "Your progress" to match the nav (text only).
 - Not changed: models, migrations, views logic, recommender rules, safety flow, research/accounts Python.
+
+## B2, B3, B4 merge (Person B / Harshita)
+- REMOVED (identical stray copies of the safety app at the repo root, nothing imported them): `__init__.py`, `apps.py`, `models.py`, `phrases.py`, `services.py`, `urls.py`, `views.py`, `README_B1.md`, `migrations/`, `tests/`.
+- REMOVED: `templates/safety/crisis.html` (old project-level placeholder; it shadowed the app's page, because project `templates/` is searched before app templates).
+- safety/ (B2): NEW `content.py` (all crisis wording + helplines + version), REPLACED `phrases.py`, `services.py`, `views.py`, `templates/safety/crisis.html` (keeps Person C's styling classes). NEW tests `test_crisis_module.py`, `test_phrases.py`, `cases.py`, `report.py`. `models.py`, `urls.py`, migration and `tests/test_services.py` unchanged. `SAFETY_LOG_BUTTON_CLICKS` is read with a default of True, so settings.py is untouched.
+- assessments/ (B3): NEW `models.py` (Assessment: user, kind, answers, `total`, band, item9, created_at; `score` is a read-only alias), `migrations/0001_initial.py` (hand-written), `instruments.py`, `views.py`, `urls.py`, 3 templates, `static/assessments/assessments.css`, tests. Field name is `total` because research/sources.py and tracking/integrations.py use it. Band strings match the research seeder ("moderately severe", with a space).
+- templates/base.html: the marked Assessments placeholder comment replaced with one `Questionnaires` nav `<li>`. Nothing else changed.
+- docs/SAFETY.md (B4): scope, triggers, logging, limitations, test results, review placeholders.
+- NOT changed: accounts/*, tracking/*, research/*, exercises/*, wellbeing/*.
+- Heads up for Person A: `seed_demo_data` writes trigger `phq9_item9`, but SafetyEvent uses `item9`, so the research dashboard shows two columns.
+- Not verified: Django and pytest were not available when B2-B4 were merged, so the new Django tests have not been run. Run `python -m pytest`.
+- Still open: verify helpline numbers (`safety/content.py` LAST_VERIFIED), verify PHQ-9/GAD-7 wording, fill reviewer name in docs/SAFETY.md.

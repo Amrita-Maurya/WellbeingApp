@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Your {{ inst.name }} result · Wellbeing{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'assessments/assessments.css' %}">{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="eyebrow">Result</span>
+  <h1>Your {{ inst.name }} result</h1>
+  <p class="lead">Your answers add up to <strong>{{ a.total }}</strong> out of {{ inst.max_score }}, which falls {{ band_label }} for this questionnaire.</p>
+</div>
+
+{% if item9_flag %}
+<p class="qa-note">You said that thoughts of being better off dead or of hurting yourself have been on your mind. Support is available at any time on the <a href="{% url 'safety:crisis' %}">help page</a>.</p>
+{% endif %}
+
+<section class="card">
+  <h2 style="margin-top:0">What this means, and what it does not</h2>
+  <ul>
+    <li>This is a screening questionnaire. It gives a rough picture of the last two weeks.</li>
+    <li>It is not a diagnosis, and only a qualified professional can tell you what is going on for you.</li>
+    <li>Your score can change from week to week, and many things affect it, including sleep, exams and stress.</li>
+  </ul>
+</section>
+
+{% if suggest_support %}
+<section class="card">
+  <h2 style="margin-top:0">Talking to someone could help</h2>
+  <p>Your answers suggest things have been hard lately. It may help to talk with your university counsellor, a doctor, or someone you trust. You can also call a helpline:</p>
+  <ul>
+    {% for h in helplines %}<li>{{ h.name }}: <a href="tel:{{ h.tel }}">{{ h.display }}</a></li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<p class="small">A good time to retake this is in about {{ retake_days }} days.</p>
+<div class="btn-row"><a class="btn secondary" href="{% url 'assessments:index' %}">Back to questionnaires</a></div>
+{% endblock %}

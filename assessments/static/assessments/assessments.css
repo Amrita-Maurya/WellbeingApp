@@ -1,0 +1,15 @@
+/* Questionnaire pages. Colours, radii and shadows come from static/css/app.css. */
+.qa-item { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card);
+  box-shadow: var(--shadow); padding: 1rem 1.2rem; margin: 0 0 1rem; min-width: 0; }
+.qa-item legend { font-weight: 650; padding: 0 0.3rem; }
+.qa-options { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
+@media (min-width: 40rem) { .qa-options { grid-template-columns: repeat(4, 1fr); } }
+.qa-option { display: flex; align-items: center; gap: 0.5rem; min-height: 2.9rem; padding: 0.4rem 0.8rem;
+  border: 1.5px solid var(--line); border-radius: 12px; background: #fff; font-weight: 550; cursor: pointer; }
+.qa-option:hover { border-color: var(--primary); background: var(--tint); }
+.qa-option:has(input:checked) { border-color: var(--primary); background: var(--tint-strong); color: var(--primary-dark); }
+.qa-option:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.qa-note { background: var(--tint); border-left: 4px solid var(--primary); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 0.7rem 0.95rem; }
+.qa-history { list-style: none; margin: 0; padding: 0; }
+.qa-history li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.qa-history li:last-child { border-bottom: 0; }

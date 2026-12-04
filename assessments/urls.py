@@ -1,6 +1,12 @@
-"""URL routes for the assessments app (mounted at /assessments/). Add routes here."""
-from django.urls import path  # noqa: F401
+"""URL routes for the assessments app (mounted at /assessments/)."""
+from django.urls import path
+
+from . import views
 
 app_name = "assessments"
 
-urlpatterns = []
+urlpatterns = [
+    path("", views.index, name="index"),
+    path("result/<int:pk>/", views.result, name="result"),
+    path("<slug:slug>/", views.take, name="take"),
+]
