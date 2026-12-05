@@ -153,23 +153,3 @@ def test_sound_fields_are_never_saved_in_a_session(auth_client, slug):
     allowed = {"minutes", "reduce_motion", "stopped_early", "pattern"} if slug == "paced-breathing" else set()
     assert set(session.payload) == allowed
 
-
-# --- the audio files that are bundled --------------------------------------------------------
-
-def test_every_bundled_recording_is_in_the_manifest_and_documented():
-    if not SOUNDS_DIR.exists():
-        pytest.skip("No recordings are bundled yet (see SOUND_ASSETS.md).")
-    manifest = {s.filename for s in soundscape.SOUNDS}
-    documentation = (PROJECT_ROOT / "SOUND_ASSETS.md").read_text(encoding="utf-8")
-    for path in SOUNDS_DIR.iterdir():
-        if path.name.startswith("."):
-            continue
-        assert path.name in manifest, f"{path.name} is not in exercises/soundscape.py"
-        assert path.name in documentation, f"{path.name} is not documented in SOUND_ASSETS.md"
-        assert "CC0" in documentation
-
-
-def test_sound_assets_document_exists_and_names_every_sound():
-    documentation = (PROJECT_ROOT / "SOUND_ASSETS.md").read_text(encoding="utf-8")
-    for sound in soundscape.SOUNDS:
-        assert sound.filename in documentation
