@@ -1,0 +1,16 @@
+{# The garden drawing plus its plain-text description. Needs: practice (an exercises.practice.Practice). #}
+<div class="garden-wrap">
+  <svg class="garden" viewBox="0 0 240 130" aria-hidden="true" focusable="false">
+    <rect class="soil" x="8" y="64" width="224" height="6" rx="3"/>
+    {% if practice.show_second_row %}<rect class="soil" x="8" y="116" width="224" height="6" rx="3"/>{% endif %}
+    {% for p in practice.plants %}
+    <g>
+      <line class="stem" x1="{{ p.x }}" y1="{{ p.base_y }}" x2="{{ p.x }}" y2="{{ p.top_y }}"/>
+      <ellipse class="leaf" cx="{{ p.left_x }}" cy="{{ p.leaf_y }}" rx="7" ry="3.5"/>
+      <ellipse class="leaf" cx="{{ p.right_x }}" cy="{{ p.leaf_y }}" rx="7" ry="3.5"/>
+      {% if p.bloom %}<circle class="bloom" cx="{{ p.x }}" cy="{{ p.bloom_y }}" r="5"/>{% endif %}
+    </g>
+    {% endfor %}
+  </svg>
+  <p class="garden-text">{{ practice.garden_text }}</p>
+</div>

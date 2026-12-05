@@ -31,18 +31,22 @@
     <h2>Take your time</h2>
     <p class="ex-small">Write as much or as little as you like. You can go back, skip a step, or finish early.</p>
     <p class="ex-progress ex-needs-js" data-progress></p>
+    <div class="ex-bar ex-needs-js" aria-hidden="true"><span data-bar></span></div>
 
     <div class="ex-panel" data-panel>
+      <span class="ex-step-label">The situation</span>
       <label class="ex-prompt" for="id_situation" data-prompt>{{ exercise.steps.0 }}</label>
       <textarea id="id_situation" name="situation" rows="4" maxlength="1000"></textarea>
     </div>
 
     <div class="ex-panel" data-panel>
+      <span class="ex-step-label">The thought</span>
       <label class="ex-prompt" for="id_thought" data-prompt>{{ exercise.steps.1 }}</label>
       <textarea id="id_thought" name="thought" rows="4" maxlength="1000"></textarea>
     </div>
 
     <div class="ex-panel" data-panel>
+      <span class="ex-step-label">The feeling</span>
       <p class="ex-prompt" data-prompt>{{ exercise.steps.2 }}</p>
       <label class="ex-field-label" for="id_emotion">The feeling (for example: sad, worried, ashamed)</label>
       <input type="text" id="id_emotion" name="emotion" maxlength="100" autocomplete="off">
@@ -50,21 +54,25 @@
     </div>
 
     <div class="ex-panel" data-panel>
+      <span class="ex-step-label">Evidence for the thought</span>
       <label class="ex-prompt" for="id_evidence_for" data-prompt>{{ exercise.steps.3 }}</label>
       <textarea id="id_evidence_for" name="evidence_for" rows="4" maxlength="1000"></textarea>
     </div>
 
     <div class="ex-panel" data-panel>
+      <span class="ex-step-label">Evidence against the thought</span>
       <label class="ex-prompt" for="id_evidence_against" data-prompt>{{ exercise.steps.4 }}</label>
       <textarea id="id_evidence_against" name="evidence_against" rows="4" maxlength="1000"></textarea>
     </div>
 
     <div class="ex-panel" data-panel>
+      <span class="ex-step-label">A more balanced thought</span>
       <label class="ex-prompt" for="id_alternative_thought" data-prompt>{{ exercise.steps.5 }}</label>
       <textarea id="id_alternative_thought" name="alternative_thought" rows="4" maxlength="1000"></textarea>
     </div>
 
     <div class="ex-panel" data-panel>
+      <span class="ex-step-label">How it feels now</span>
       <p class="ex-prompt" data-prompt>{{ exercise.steps.6 }}</p>
       {% include "exercises/_intensity.html" with name="intensity_after" legend="How strong is the feeling now? (optional)" %}
     </div>

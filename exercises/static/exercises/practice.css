@@ -1,0 +1,13 @@
+/* Practice garden. Colours, radii and shadows come from static/css/app.css. No animation. */
+.practice-card { text-align: center; }
+.garden-wrap { margin: 0 auto 0.5rem; max-width: 22rem; }
+.garden { display: block; width: 100%; height: auto; }
+.garden .soil { fill: var(--tint-strong); }
+.garden .stem { stroke: var(--primary); stroke-width: 2.5; stroke-linecap: round; }
+.garden .leaf { fill: var(--primary); opacity: 0.85; }
+.garden .bloom { fill: var(--accent); }
+.garden-text { margin: 0.4rem 0 0; font-weight: 600; }
+.practice-week { margin: 0.4rem 0 0; color: var(--muted); }
+.milestones { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.6rem; }
+.milestones li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 0.75rem 1rem; }
+.milestones strong { display: block; }

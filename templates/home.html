@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static exercise_tags home_tags %}
+{% load static exercise_tags home_tags practice_tags %}
 {% block main_class %}wide{% endblock %}
 {% block content %}
 {% if user.is_authenticated %}
@@ -35,6 +35,8 @@
   </section>
 
   {% exercise_home_sections %}
+
+  {% practice_card %}
 
   {% if today.recent_sessions or today.last_checkin %}
   <section aria-labelledby="activity-heading">

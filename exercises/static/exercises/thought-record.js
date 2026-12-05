@@ -8,6 +8,7 @@
 
   var panels = Array.prototype.slice.call(root.querySelectorAll('[data-panel]'));
   var progress = root.querySelector('[data-progress]');
+  var bar = root.querySelector('[data-bar]');
   var previous = root.querySelector('[data-prev]');
   var next = root.querySelector('[data-next]');
   var current = 0;
@@ -15,6 +16,7 @@
   function render(moveFocus) {
     panels.forEach(function (panel, index) { panel.hidden = (index !== current); });
     progress.textContent = 'Step ' + (current + 1) + ' of ' + panels.length;
+    if (bar) { bar.style.width = (((current + 1) / panels.length) * 100) + '%'; }
     previous.disabled = (current === 0);
     next.textContent = (current === panels.length - 1) ? 'Continue' : 'Next';
     if (moveFocus) {

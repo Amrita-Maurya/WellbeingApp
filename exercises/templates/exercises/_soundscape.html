@@ -1,0 +1,33 @@
+{# Optional background sounds. Off by default; nothing loads or plays until the person presses Play. #}
+{% load static %}
+<section class="sx ex-needs-js" data-soundscape data-state="idle" aria-labelledby="sx-heading">
+  <div class="sx-head">
+    <span class="icon-bubble accent">{% include "partials/icon.html" with name="sound" %}</span>
+    <div>
+      <h3 id="sx-heading" class="sx-title">Soundscape</h3>
+      <p class="sx-desc">Optional background sounds for your session.</p>
+    </div>
+  </div>
+
+  <div class="sx-choices" role="group" aria-label="Choose a sound">
+    {% for s in sounds %}
+    <button type="button" class="sx-choice" data-sound="{{ s.id }}" data-label="{{ s.label }}" data-src="{{ s.url }}" aria-pressed="false"{% if not s.available %} disabled{% endif %}>
+      <span class="sx-choice-icon">{% include "partials/icon.html" with name=s.icon %}</span>
+      <span class="sx-choice-label">{{ s.label }}</span>
+      <span class="sx-choice-note" data-sx-note>{% if not s.available %}Unavailable{% endif %}</span>
+    </button>
+    {% endfor %}
+  </div>
+
+  <div class="sx-controls">
+    <button type="button" class="ex-btn sx-play" data-sx-play disabled>Play</button>
+    <button type="button" class="ex-btn ex-btn-quiet sx-stop" data-sx-stop disabled>Stop</button>
+    <div class="sx-volume">
+      <label for="sx-volume">Volume</label>
+      <input type="range" id="sx-volume" data-sx-volume min="0" max="100" step="1" value="50" aria-valuetext="50 percent">
+      <output data-sx-volume-label for="sx-volume">50%</output>
+    </div>
+  </div>
+
+  <p class="sx-status" role="status" data-sx-status>Sound is off. Choose a sound, then press Play.</p>
+</section>

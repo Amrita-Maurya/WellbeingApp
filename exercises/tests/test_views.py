@@ -97,6 +97,12 @@ def exercise_form_html(response):
     return match.group(0)
 
 
+def assert_range_inputs_are_not_submitted(form_html):
+    """The Soundscape volume slider is a 'range' input. It must have no name, so nothing is submitted."""
+    for tag in re.findall(r"<input\b[^>]*type=\"range\"[^>]*>", form_html):
+        assert not re.search(r"\bname=", tag), tag
+
+
 def input_types(form_html):
     types = []
     for tag in re.findall(r"<input\b[^>]*>", form_html):
@@ -207,7 +213,9 @@ def test_grounding_page_has_stop_here_and_navigation(auth_client):
 def test_pages_have_no_free_text_inputs(auth_client, slug):
     form_html = exercise_form_html(auth_client.get(url(slug)))
     assert "<textarea" not in form_html and "<select" not in form_html
-    assert set(input_types(form_html)) <= {"radio", "checkbox", "hidden"}
+    # "range" is only the Soundscape volume slider (a non-text control; it has no name, so it is never submitted)
+    assert set(input_types(form_html)) <= {"radio", "checkbox", "hidden", "range"}
+    assert_range_inputs_are_not_submitted(form_html)
 
 
 # --- saving a breathing session ---------------------------------------------------
@@ -683,7 +691,9 @@ def test_generic_page_has_no_free_text_input(auth_client, slug):
     form_html = exercise_form_html(auth_client.get(url(slug)))
     assert "<textarea" not in form_html and "<select" not in form_html
     assert text_control_names(form_html) == []
-    assert set(input_types(form_html)) <= {"radio", "hidden"}
+    # "range" is only the Soundscape volume slider on Sleep wind-down (no name, never submitted)
+    assert set(input_types(form_html)) <= {"radio", "hidden", "range"}
+    assert_range_inputs_are_not_submitted(form_html)
 
 
 @pytest.mark.parametrize("slug", GENERIC_SLUGS)

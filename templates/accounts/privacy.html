@@ -10,7 +10,8 @@
   <li><strong>Your account:</strong> a username, a password (kept only as a scrambled hash, never as plain text), an optional email if you give one, and that you confirmed you are 18 or older. We don't ask for your real name.</li>
   <li><strong>Your check-ins:</strong> mood, energy, stress, sleep hours, any tags you pick, and an optional note.</li>
   <li><strong>Questionnaires:</strong> your answers and scores.</li>
-  <li><strong>Exercises:</strong> which ones you used and how helpful they were.</li>
+  {# Maintainers: thought-record and activity-planner text is stored in ExerciseSession.payload. It is included in the user's own download, deleted with the account, and never read by the research app. #}
+      <li><strong>Exercises:</strong> which ones you used and how helpful they were. If you use the <strong>thought record</strong> or the <strong>activity planner</strong> (behavioural activation), the words you type there are saved in your exercise record too, along with your 0 to 10 ratings and the activity you planned. They are included in your data download and deleted with your account. They are never included in research data.</li>
   <li><strong>Your consent:</strong> which version of the consent text you accepted, and whether you ticked the research box.</li>
   <li><strong>Crisis moments:</strong> if something you type suggests you may be in crisis, we show you support options and record only that it happened and when. We never keep the words you wrote.</li>
 </ul>
@@ -21,7 +22,7 @@
 <h2>Who can see it</h2>
 <ul>
   <li><strong>You.</strong> Other users can never see your entries, results or history.</li>
-  <li><strong>Researchers, only if you opted in.</strong> If you ticked the optional research box, researchers may see summaries combined across many people (small groups are hidden), and a de-identified data set in which your username is replaced by a random code. It never includes your username, your notes or anything you typed, or your individual questionnaire answers (only total scores). If you didn't tick the box, your data is not used for research. If you delete your account, that random code is deleted too, so earlier files can no longer be linked to you.</li>
+  <li><strong>Researchers, only if you opted in.</strong> If you ticked the optional research box, researchers may see summaries combined across many people (small groups are hidden), and a de-identified data set in which your username is replaced by a random code. It never includes your username, your notes or anything you typed (including what you write in the thought record or the activity planner), or your individual questionnaire answers (only total scores). If you didn't tick the box, your data is not used for research. If you delete your account, that random code is deleted too, so earlier files can no longer be linked to you.</li>
   <li>The people who run the server necessarily have technical access to the stored data. It is not shared with anyone else.</li>
 </ul>
 

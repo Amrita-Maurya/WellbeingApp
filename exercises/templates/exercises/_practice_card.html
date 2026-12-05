@@ -1,0 +1,14 @@
+{% load static %}{% if practice %}
+<link rel="stylesheet" href="{% static 'exercises/practice.css' %}">
+
+<section aria-labelledby="practice-heading">
+  <div class="section-title">
+    <h2 id="practice-heading">Your practice</h2>
+    <a href="{% url 'exercises:practice' %}">See your practice</a>
+  </div>
+  <div class="card practice-card">
+    {% include "exercises/_garden.html" %}
+    <p class="practice-week">{{ practice.week_text }}</p>
+  </div>
+</section>
+{% endif %}

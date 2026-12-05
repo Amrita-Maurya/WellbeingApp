@@ -1,0 +1,35 @@
+{% extends base_template %}
+{% load static %}
+{% block title %}Your practice · Wellbeing{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'exercises/practice.css' %}">
+<div class="page-head">
+  <span class="eyebrow">Your practice</span>
+  <h1>Your practice garden</h1>
+  <p class="lead">One plant grows for each day you do an exercise, however short it was. The garden only ever grows.</p>
+</div>
+
+{% if practice %}
+  <div class="card practice-card">
+    {% include "exercises/_garden.html" %}
+    <p class="practice-week">{{ practice.week_text }}</p>
+    <p class="small">{{ practice.total_text }}</p>
+  </div>
+
+  <section aria-labelledby="milestones-heading">
+    <div class="section-title"><h2 id="milestones-heading">Milestones</h2></div>
+    {% if practice.badges %}
+      <ul class="milestones">
+        {% for b in practice.badges %}<li><strong>{{ b.title }}</strong><span class="muted">{{ b.detail }}</span></li>{% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">Milestones appear here as they happen. There is nothing you need to do.</p>
+    {% endif %}
+  </section>
+{% else %}
+  <div class="panel"><p>There is nothing to show here right now.</p></div>
+{% endif %}
+
+<div class="btn-row"><a class="btn secondary" href="{% url 'exercises:index' %}">Explore exercises</a></div>
+<p class="small">These exercises are self-help activities. They do not replace professional help. If you need support right now, use the "Need help now?" link at the top of the page.</p>
+{% endblock %}

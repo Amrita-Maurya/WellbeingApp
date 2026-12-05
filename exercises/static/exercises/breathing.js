@@ -125,6 +125,10 @@
       cue.textContent = 'All done.';
       doneMessage.hidden = false;
     }
+    /* Tell any listener (for example the Soundscape) that the guide has finished or was stopped. */
+    if (typeof CustomEvent === 'function') {
+      document.dispatchEvent(new CustomEvent('exercise:ended', { detail: { stoppedEarly: stoppedEarly } }));
+    }
   }
 
   toggle.addEventListener('click', function () {

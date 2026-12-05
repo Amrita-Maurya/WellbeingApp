@@ -273,6 +273,18 @@ def index(request):
 
 
 @login_required
+@require_http_methods(["GET"])
+def practice(request):
+    """Practice garden page. Shows a neutral message instead if the garden must be hidden."""
+    from .templatetags.practice_tags import load_practice
+
+    return render(request, "exercises/practice.html", {
+        "base_template": _base_template_name(),
+        "practice": load_practice(request.user),   # None = hidden (safety quiet period or failure)
+    })
+
+
+@login_required
 def done(request):
     """Short thank-you page shown after an exercise is saved."""
     return render(request, "exercises/done.html", {"base_template": _base_template_name()})

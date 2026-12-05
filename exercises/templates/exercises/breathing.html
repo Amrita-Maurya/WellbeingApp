@@ -1,5 +1,5 @@
 {% extends base_template %}
-{% load static %}
+{% load static soundscape_tags %}
 {% block title %}{{ exercise.title }}{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'exercises/exercises.css' %}">
@@ -51,7 +51,7 @@
       </label>
     </p>
 
-    <p class="ex-small">
+    <p class="ex-small ex-pattern">
       Pattern: breathe in {{ plan.pattern.inhale }} seconds{% if plan.pattern.hold %}, hold {{ plan.pattern.hold }} seconds{% endif %}, breathe out {{ plan.pattern.exhale }} seconds.
     </p>
 
@@ -79,6 +79,9 @@
       <button type="button" class="ex-btn ex-needs-js" data-toggle>Start</button>
       <button type="button" class="ex-btn ex-btn-quiet ex-needs-js" data-goto="after" data-continue hidden>Continue</button>
     </p>
+
+    {# Optional background sounds: off until the person presses Play #}
+    {% soundscape_panel %}
   </section>
 
   {# 3. After: optional questions, then save #}
@@ -101,4 +104,5 @@
 {{ plan|json_script:"breathing-plan" }}
 <script src="{% static 'exercises/exercise-flow.js' %}"></script>
 <script src="{% static 'exercises/breathing.js' %}"></script>
+<script src="{% static 'exercises/soundscape.js' %}"></script>
 {% endblock %}

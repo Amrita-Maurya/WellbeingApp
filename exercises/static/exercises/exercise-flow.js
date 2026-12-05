@@ -49,6 +49,10 @@
       sections[key].hidden = (key !== name);
     });
     updateStages(name);
+    /* Tell any listener (for example the Soundscape) which stage is showing. */
+    if (typeof CustomEvent === 'function') {
+      document.dispatchEvent(new CustomEvent('exercise:stage', { detail: { stage: name } }));
+    }
     var heading = sections[name] && sections[name].querySelector('h1, h2');
     if (heading && moveFocus !== false) {
       heading.setAttribute('tabindex', '-1');

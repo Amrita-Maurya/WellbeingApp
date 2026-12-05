@@ -1,5 +1,5 @@
 {% extends base_template %}
-{% load static %}
+{% load static soundscape_tags %}
 {% block title %}{{ exercise.title }}{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'exercises/exercises.css' %}">
@@ -31,6 +31,12 @@
   <section class="ex-section" data-section="exercise">
     <h2>Take your time</h2>
     <p class="ex-small">There is no right or wrong way to do this. You can skip any step, or stop whenever you like.</p>
+    <p class="ex-note">Nothing is typed on this screen. Think about each step, or jot your answers on paper if you like.</p>
+
+    {% if exercise.slug == "sleep-wind-down" %}
+    {# Optional background sounds: off until the person presses Play #}
+    {% soundscape_panel %}
+    {% endif %}
 
     <ol class="ex-steplist">
       {% for step in exercise.steps %}<li>{{ step }}</li>{% endfor %}
@@ -59,4 +65,5 @@
 </div>
 
 <script src="{% static 'exercises/exercise-flow.js' %}"></script>
+{% if exercise.slug == "sleep-wind-down" %}<script src="{% static 'exercises/soundscape.js' %}"></script>{% endif %}
 {% endblock %}

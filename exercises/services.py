@@ -424,6 +424,16 @@ def _recommend_for(user, now: datetime) -> list[dict]:
     )
 
 
+def safety_quiet_period(user) -> bool:
+    """True when quiet-mode features must be hidden for this user. FAILS CLOSED.
+
+    Same rule the recommender uses: True if the user has a SafetyEvent in the last 24 hours, or if
+    the safety lookup cannot be done (model missing or query error). Used to hide the practice
+    garden; it never affects access to exercises, the Exercises page or crisis support.
+    """
+    return _safety_blocks_suggestions(user, _now())
+
+
 def recommend(user) -> list[dict]:
     """Suggest up to 2 exercises for ``user`` (contract function, owner: Person C).
 

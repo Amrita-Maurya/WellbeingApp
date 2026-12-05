@@ -1,5 +1,5 @@
 {% extends base_template %}
-{% load static %}
+{% load static practice_tags %}
 {% block title %}Well done{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'exercises/exercises.css' %}">
@@ -9,4 +9,5 @@
   <div class="btn-row"><a class="btn" href="{% url 'home' %}">Back to today</a><a class="btn secondary" href="{% url 'exercises:index' %}">More exercises</a></div>
   <p>These exercises are self-help activities. They do not replace professional help. If you need support right now, please use the "Need help now?" link.</p>
 </div>
+{% practice_card %}
 {% endblock %}
