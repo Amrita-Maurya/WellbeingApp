@@ -4,19 +4,16 @@
 {% block content %}
 <link rel="stylesheet" href="{% static 'exercises/exercises.css' %}">
 
-<div class="ex" data-exercise="grounding">
+<div class="ex" data-exercise="grounding" data-stepper>
 <form method="post" data-exercise-form>
   {% csrf_token %}
   <input type="hidden" name="finished" value="0">
 
   {# 1. Before: intro and optional mood question #}
   <section class="ex-section" data-section="before">
-    <h1>{{ exercise.title }}</h1>
-    <p>{{ exercise.purpose }}</p>
-    <p class="ex-small">About {{ exercise.duration_minutes }} minutes. One step at a time.</p>
-    <p class="ex-note"><strong>Before you start.</strong> {{ exercise.skip_if }}</p>
+    {% include "exercises/_intro_head.html" %}
 
-    {% include "exercises/_scale.html" with name="mood_before" legend="How are you feeling right now? (optional)" low="Very low" high="Very good" %}
+    {% include "exercises/_scale.html" with name="mood_before" legend="How are you feeling? (optional)" low="Very low" high="Very good" %}
 
     <p>
       <button type="button" class="ex-btn ex-needs-js" data-goto="exercise">Continue</button>
@@ -28,7 +25,7 @@
   {# 2. The steps: one at a time with JavaScript, a plain numbered list without it #}
   <section class="ex-section" data-section="exercise">
     <h2>Take your time</h2>
-    <p class="ex-small">There is no right or wrong way to do this. You can skip any step, or stop whenever you like.</p>
+    <p class="ex-small">Go at your own pace. Skip anything you like.</p>
     <p class="ex-progress ex-needs-js" data-progress></p>
     <div class="ex-bar ex-needs-js" aria-hidden="true"><span data-bar></span></div>
 
@@ -39,14 +36,14 @@
     <p>
       <button type="button" class="ex-btn ex-btn-quiet ex-needs-js" data-prev>Back</button>
       <button type="button" class="ex-btn ex-needs-js" data-next>Next</button>
-      <button type="button" class="ex-btn ex-btn-quiet ex-needs-js" data-goto="after">Stop here</button>
+      <button type="button" class="ex-btn ex-btn-quiet ex-needs-js" data-goto="after" data-early>Stop here</button>
     </p>
   </section>
 
   {# 3. After: optional questions, then save #}
   <section class="ex-section" data-section="after">
     <h2>How are you feeling now?</h2>
-    <p>Both questions are optional.</p>
+    <p class="ex-small">Both questions are optional.</p>
 
     {% include "exercises/_scale.html" with name="mood_after" legend="How are you feeling now?" low="Very low" high="Very good" %}
     {% include "exercises/_scale.html" with name="helpful" legend="Did this help?" low="Not at all" high="A lot" %}
@@ -55,11 +52,10 @@
       <button type="submit" class="ex-btn">Finish</button>
       <button type="submit" class="ex-btn ex-btn-quiet" name="skip_after" value="1">Skip and finish</button>
     </p>
-    <p class="ex-small">{{ exercise.disclaimer }}</p>
   </section>
 </form>
 </div>
 
 <script src="{% static 'exercises/exercise-flow.js' %}"></script>
-<script src="{% static 'exercises/grounding.js' %}"></script>
+<script src="{% static 'exercises/stepper.js' %}"></script>
 {% endblock %}

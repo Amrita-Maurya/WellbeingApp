@@ -152,6 +152,19 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--primary); widt
 .help ul { margin: 0.25rem 0 0; padding-left: 1.2rem; }
 .errorlist { list-style: none; margin: 0.3rem 0; padding: 0; color: var(--err-ink); font-weight: 650; }
 
+/* Password box with a show/hide "eye" button (added by static/js/password-toggle.js) */
+.pw-field { position: relative; }
+.pw-field input { padding-right: 3.3rem; }
+.pw-toggle {
+  position: absolute; top: 50%; right: 0.3rem; transform: translateY(-50%);
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: var(--radius-sm);
+  background: none; color: var(--muted); cursor: pointer;
+}
+.pw-toggle:hover { background: var(--tint); color: var(--primary-dark); }
+.pw-toggle[aria-pressed="true"] { color: var(--primary-dark); }
+.pw-toggle svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
 /* Option groups (check-in scales and tags) become friendly rounded choices */
 .field > div[id] { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .field > div[id] > div { margin: 0; }

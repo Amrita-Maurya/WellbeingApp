@@ -1,0 +1,6 @@
+{# Shared top of every exercise's first screen: title, one-line purpose, time, and the short "before you start" note. #}
+{# Pass: exercise. Optional: hide_time=True (paced breathing lets the person choose the length). #}
+<h1>{{ exercise.title }}</h1>
+<p class="ex-lead">{{ exercise.purpose }}</p>
+{% if not hide_time %}<p class="ex-meta"><span class="badge time">{% include "partials/icon.html" with name="clock" %}About {{ exercise.duration_minutes }} min</span></p>{% endif %}
+<p class="ex-note"><strong>Before you start.</strong> {{ exercise.skip_if }}</p>

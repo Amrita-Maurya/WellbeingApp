@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="{% static 'exercises/exercises.css' %}">
 
 <div class="ex" data-exercise="behavioural-activation">
-<p class="ex-leave"><a href="{% url 'exercises:index' %}">Leave this exercise</a> <span class="ex-small">Nothing is saved unless you press Finish at the end.</span></p>
+<p class="ex-leave"><a href="{% url 'exercises:index' %}">Leave this exercise</a> <span class="ex-small">Nothing saves until you press Finish.</span></p>
 {% if error %}
 <p class="ex-note" role="alert">Please choose an activity from the list, or type your own. You can also leave without saving.</p>
 {% endif %}
@@ -16,28 +16,29 @@
 
   {# 1. Before: intro and optional mood question #}
   <section class="ex-section" data-section="before">
-    <h1>{{ exercise.title }}</h1>
-    <p>{{ exercise.purpose }}</p>
-    <p class="ex-note"><strong>Before you start.</strong> {{ exercise.skip_if }}</p>
-    <p class="ex-note">This is optional. Small is fine, and so is doing it differently from the plan.</p>
+    {% include "exercises/_intro_head.html" %}
 
-    <p class="ex-subhead">What you will do</p>
-    <ol>
-      {% for step in exercise.steps %}<li>{{ step }}</li>{% endfor %}
-    </ol>
-
-    {% include "exercises/_scale.html" with name="mood_before" legend="How are you feeling right now? (optional)" low="Very low" high="Very good" %}
+    {% include "exercises/_scale.html" with name="mood_before" legend="How are you feeling? (optional)" low="Very low" high="Very good" %}
 
     <p>
       <button type="button" class="ex-btn ex-needs-js" data-goto="exercise">Continue</button>
       <button type="button" class="ex-btn ex-btn-quiet ex-needs-js" data-goto="exercise" data-clear="mood_before">Skip</button>
     </p>
+
+    <details class="ex-details">
+      <summary>What you will do</summary>
+      <ol>
+        {% for step in exercise.steps %}<li>{{ step }}</li>{% endfor %}
+      </ol>
+      <p class="ex-small">Small is fine, and so is doing it differently from the plan.</p>
+    </details>
     <p class="ex-small">{{ exercise.disclaimer }}</p>
   </section>
 
   {# 2. Choose an activity and a time #}
   <section class="ex-section" data-section="exercise">
     <h2>Plan one small activity</h2>
+    <p class="ex-small">Pick one. Everything else is optional.</p>
 
     <fieldset>
       <legend>Choose one small activity</legend>
@@ -75,7 +76,7 @@
   {# 3. After: optional questions, then save #}
   <section class="ex-section" data-section="after">
     <h2>How are you feeling now?</h2>
-    <p>Both questions are optional. Finish saves your plan. Next time you visit, we will gently ask how it went.</p>
+    <p class="ex-small">Both questions are optional. Finish saves your plan, and next time we will gently ask how it went.</p>
 
     {% include "exercises/_scale.html" with name="mood_after" legend="How are you feeling now?" low="Very low" high="Very good" %}
     {% include "exercises/_scale.html" with name="helpful" legend="Did planning this help?" low="Not at all" high="A lot" %}
@@ -84,7 +85,6 @@
       <button type="submit" class="ex-btn">Finish</button>
       <button type="submit" class="ex-btn ex-btn-quiet" name="skip_after" value="1">Skip and finish</button>
     </p>
-    <p class="ex-small">{{ exercise.disclaimer }}</p>
   </section>
 </form>
 </div>

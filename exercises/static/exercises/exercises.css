@@ -207,3 +207,34 @@
 .ex ol.ex-steplist { padding-left: 0; }
 .ex ol.ex-steplist li { margin-bottom: 0.7rem; }
 .ex-cue-wrap .ex-cue { max-width: 60%; }   /* keeps the idle prompt inside the resting ring (breathing.js rests at 0.6) */
+
+
+/* ================= Lighter reading: short intro, details tucked away ================= */
+
+/* One calm line under the title, then a small time badge */
+.ex-lead { font-size: 1.12rem; color: var(--ex-muted); margin: 0 0 0.6rem; }
+.ex-meta { margin: 0 0 0.9rem; }
+.ex-meta .badge svg { width: 1rem; height: 1rem; }
+
+/* The "Before you start" note is now one or two short sentences, so keep it compact */
+.ex-note { font-size: 1rem; margin: 0.9rem 0; }
+
+/* "More about this exercise" / "What you will do": closed until the person wants it */
+.ex-details { margin: 1.1rem 0 0.8rem; border: 1px solid var(--ex-line); border-radius: 12px; background: var(--page, #f6f5f1); }
+.ex-details > summary { cursor: pointer; padding: 0.7rem 1rem; font-weight: 600; color: var(--primary-dark, #2f5a54); border-radius: 12px; list-style-position: inside; }
+.ex-details > summary:hover { background: var(--ex-tint); }
+.ex-details > summary:focus-visible { outline: 3px solid var(--ex-focus); outline-offset: 2px; }
+.ex-details[open] > summary { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.ex-details > :not(summary) { margin-left: 1rem; margin-right: 1rem; }
+.ex-details > .ex-subhead { margin-top: 0.8rem; }
+.ex-details > :last-child { margin-bottom: 0.9rem; }
+
+/* Breathing: "In 4 · Hold 4 · Out 6" instead of a full sentence */
+.ex-pattern-unit { font-weight: 450; }
+
+
+/* Less to look at on small screens */
+@media (max-width: 36rem) {
+  .ex h1 { font-size: 1.5rem; }
+  .ex-lead { font-size: 1.05rem; }
+}
