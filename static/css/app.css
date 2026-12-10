@@ -217,6 +217,16 @@ canvas { max-width: 100%; margin: 0.5rem 0 1rem; }
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--line); background: var(--card); text-align: center; padding: 1.25rem 1rem; font-size: 0.93rem; color: var(--muted); }
 .site-footer p { margin: 0.25rem 0; }
+/* Credits: a soft little card with the team as pills and the guide's email as a link */
+.site-credit { max-width: 26rem; margin: 1.25rem auto 0; padding: 1.1rem 1.25rem; background: var(--page); border: 1px solid var(--line); border-radius: var(--radius); }
+.site-credit .credit-line { margin: 0.2rem 0; font-size: 0.9rem; line-height: 1.5; }
+.site-credit .credit-line strong { color: var(--ink); font-weight: 650; }
+.site-credit .icon { width: 1rem; height: 1rem; vertical-align: -0.15em; color: var(--primary); fill: var(--tint-strong); }
+.credit-names { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; list-style: none; margin: 0.55rem 0 0.75rem; padding: 0; }
+.credit-names li { padding: 0.25rem 0.8rem; border-radius: 999px; background: var(--tint); color: var(--primary-dark); font-size: 0.92rem; font-weight: 600; }
+.credit-mail { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 0.65rem; padding: 0.4rem 0.95rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--primary-dark); font-size: 0.9rem; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.credit-mail svg { width: 1.05rem; height: 1.05rem; flex: none; }
+.credit-mail:hover { background: var(--tint); border-color: var(--primary); color: var(--primary-dark); }
 
 @media (max-width: 36rem) {
   main { padding-top: 1.4rem; }
